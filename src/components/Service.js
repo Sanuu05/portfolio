@@ -1,68 +1,72 @@
-import React from 'react'
-import { TiCode } from "react-icons/ti";
-import { MdDevices, MdShoppingCart } from "react-icons/md";
-import { BsLightningChargeFill } from "react-icons/bs";
+import React from 'react';
+import { motion } from 'framer-motion';
+import { TiCode } from 'react-icons/ti';
+import { MdDevices, MdShoppingCart } from 'react-icons/md';
+import { BsLightningChargeFill } from 'react-icons/bs';
+import SpotlightCard from './SpotlightCard';
+import { SERVICES } from '../data/portfolioData';
 
-const servicelist = [
-    {
-        logo: <TiCode />,
-        title: "Full-Stack Web Applications",
-        des: 'Building enterprise-grade web applications with the MERN stack — React.js, Node.js, Express.js, and MongoDB. Specialized in admin dashboards, real-time data platforms, and scalable REST APIs.',
-        highlights: ["MERN Stack", "Admin Dashboards", "Real-time Apps", "Enterprise Grade"]
-    },
-    {
-        logo: <MdDevices />,
-        title: "React Native Mobile Apps",
-        des: 'Developing high-performance cross-platform mobile apps with React Native — single codebase, native feel on both iOS and Android. Expertise in offline sync, state management, and mobile-specific UX patterns.',
-        highlights: ["Cross-platform", "iOS & Android", "Offline Sync", "Native Performance"]
-    },
-    {
-        logo: <MdShoppingCart />,
-        title: "E-Commerce & Payment Systems",
-        des: 'Creating secure, scalable e-commerce platforms with integrated payment gateways (Razorpay, Stripe). Full-featured storefronts, inventory management, order tracking, and responsive admin dashboards.',
-        highlights: ["Razorpay & Stripe", "Inventory Management", "Order Tracking", "Secure Payments"]
-    },
-    {
-        logo: <BsLightningChargeFill />,
-        title: "Real-time & API Development",
-        des: 'Building real-time systems with Socket.io, Firebase, and Pusher — live chat, push notifications, and event-driven architectures. Experienced in designing clean RESTful APIs and third-party integrations.',
-        highlights: ["Socket.io", "Firebase", "REST APIs", "Push Notifications"]
-    }
-]
+const ICON_MAP = {
+  saas: <TiCode />,
+  mobile: <MdDevices />,
+  apis: <BsLightningChargeFill />,
+  commerce: <MdShoppingCart />,
+};
 
 function Service() {
-    return (
-        <section id='service' className='service-section'>
-            <div className='container'>
-                <div className='service-header' data-aos="fade-up" data-aos-duration="1000">
-                    <p className='service-subtitle'>Services</p>
-                    <h2 className='service-title'>What I Offer</h2>
-                    <p className='service-description'>
-                        Comprehensive development services tailored to meet your business needs and drive digital transformation
-                    </p>
-                </div>
+  return (
+    <section id="service" className="section-block section-alt-surface">
+      <div className="section-inner">
+        <motion.div
+          className="section-header-editorial"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div>
+            <span className="section-index">01 // CAPABILITIES</span>
+            <h2 className="section-title">
+              Full-Stack &amp; Mobile <span className="text-gradient">Engineering</span>
+            </h2>
+          </div>
+          <p className="section-editorial-copy">
+            Shipping clean, measurable production software — whether it’s an enterprise multi-tenant SaaS dashboard or an App Store mobile release.
+          </p>
+        </motion.div>
 
-                <div className='service-grid'>
-                    {servicelist?.map((service, index) => (
-                        <div key={index} className='service-card' data-aos="fade-up" data-aos-duration="1000" data-aos-delay={index * 100}>
-                            <div className='service-icon'>
-                                {service.logo}
-                            </div>
-                            <div className='service-content'>
-                                <h3 className='service-card-title'>{service.title}</h3>
-                                <p className='service-description-text'>{service.des}</p>
-                                <div className='service-highlights'>
-                                    {service.highlights.map((highlight, idx) => (
-                                        <span key={idx} className='highlight-tag'>{highlight}</span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    ))}
+        <div className="services-grid">
+          {SERVICES.map((service, index) => (
+            <motion.div
+              key={service.id}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+            >
+              <SpotlightCard className="service-card-modern">
+                <div className="service-card-top">
+                  <div className="service-icon-box" aria-hidden="true">
+                    {ICON_MAP[service.id]}
+                  </div>
+                  <span className="service-num">{service.num}</span>
                 </div>
-            </div>
-        </section>
-    )
+                <h3 className="service-card-heading">{service.title}</h3>
+                <p className="service-card-copy">{service.description}</p>
+                <div className="tag-row">
+                  {service.highlights.map((tag) => (
+                    <span key={tag} className="tag-pill-orange">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </SpotlightCard>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
-export default Service
+export default Service;

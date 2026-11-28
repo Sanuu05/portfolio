@@ -1,178 +1,279 @@
-import React, { useState } from 'react'
-import { AiOutlineWhatsApp, AiFillLinkedin, AiOutlineSend, AiFillGithub } from "react-icons/ai";
-import { SiTelegram } from "react-icons/si";
-import emailjs from '@emailjs/browser'
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { AiOutlineWhatsApp, AiFillLinkedin, AiOutlineSend, AiFillGithub } from 'react-icons/ai';
+import { SiTelegram } from 'react-icons/si';
+import { HiOutlineMail, HiOutlineLocationMarker, HiOutlineCheck, HiOutlineClipboardCopy } from 'react-icons/hi';
+import emailjs from '@emailjs/browser';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import logo from './img/kogo4.png'
+import logo from './img/kogo4.png';
+import SpotlightCard from './SpotlightCard';
+import { PROFILE } from '../data/portfolioData';
 
-// ─── EmailJS Configuration ───────────────────────────────────────────────────
-// Sign up free at https://www.emailjs.com/
-// Replace the values below with your own EmailJS credentials:
-const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID'   // e.g. 'service_abc123'
-const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID'  // e.g. 'template_xyz789'
-const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY'   // e.g. 'AbCdEfGhIjKlMnOp'
-// ─────────────────────────────────────────────────────────────────────────────
+const EMAILJS_SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID || '';
+const EMAILJS_TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID || '';
+const EMAILJS_PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY || '';
+
+const isEmailJsConfigured =
+  Boolean(EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY);
 
 function Contact() {
-    const [dat, setdat] = useState({
-        name: '', email: '', mobile: '', message: ''
-    })
-    
-    const [isSubmitting, setIsSubmitting] = useState(false)
-    
-    const submit = async (e) => {
-        e.preventDefault()
-        setIsSubmitting(true)
-        try {
-            await emailjs.send(
-                EMAILJS_SERVICE_ID,
-                EMAILJS_TEMPLATE_ID,
-                {
-                    from_name:    dat.name,
-                    from_email:   dat.email,
-                    phone:        dat.mobile,
-                    message:      dat.message,
-                    to_name:      'Shantanu',
-                },
-                EMAILJS_PUBLIC_KEY
-            )
-            toast.success("Message sent successfully! I'll get back to you soon. 🚀")
-            setdat({ name: '', email: '', mobile: '', message: '' })
-        } catch (error) {
-            console.error('EmailJS error:', error)
-            toast.error('Oops! Something went wrong. Please reach out directly on WhatsApp or LinkedIn.')
-        } finally {
-            setIsSubmitting(false)
-        }
+  const [form, setForm] = useState({ name: '', email: '', mobile: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      toast.success('Email copied to clipboard!');
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${PROFILE.email}`;
     }
-    
-    return (
-        <section id='contactme' className='contact-section'>
-            <div className='contact'>
-                <div className='container'>
-                    <div className='row contactrow align-items-center'>
-                        <div className='col-md-6'>
-                            <div className='contact-info'>
-                                <p className='contact-subtitle' data-aos="fade-right" data-aos-duration="1000">
-                                    Let's Connect
-                                </p>
-                                <h2 className='contact-title' data-aos="fade-right" data-aos-duration="1200">
-                                    Ready to Build Something Amazing?
-                                </h2>
-                                <p className='contact-description' data-aos="fade-right" data-aos-duration="1500">
-                                    I'm passionate about turning your ideas into reality. Whether you need a website, mobile app, or custom solution, let's discuss how I can help bring your vision to life.
-                                </p>
-                                
-                                <div className='contact-highlights' data-aos="fade-right" data-aos-duration="1800">
-                                    <div className='highlight-item'>
-                                        <span>Open to permanent positions &amp; freelance projects</span>
-                                    </div>
-                                    <div className='highlight-item'>
-                                        <span>Quick response time &amp; professional communication</span>
-                                    </div>
-                                    <div className='highlight-item'>
-                                        <span>Committed to quality delivery &amp; long-term success</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div className='col-md-6 contactright'>
-                            <div className='contactcard'>
-                                <div className='form'>
-                                    <h4 className='form-title'>Send me a message</h4>
-                                    <form autoComplete='OFF' onSubmit={submit}>
-                                        <div className='form-group'>
-                                            <input 
-                                                type="text" 
-                                                placeholder='Your Name' 
-                                                value={dat.name} 
-                                                onChange={(e) => setdat({ ...dat, name: e.target.value })} 
-                                                required 
-                                            />
-                                        </div>
-                                        <div className='form-group'>
-                                            <input 
-                                                type="email" 
-                                                placeholder='Your Email' 
-                                                value={dat.email} 
-                                                onChange={(e) => setdat({ ...dat, email: e.target.value })} 
-                                                required 
-                                            />
-                                        </div>
-                                        <div className='form-group'>
-                                            <input 
-                                                type="tel"  
-                                                placeholder='Phone Number' 
-                                                value={dat.mobile} 
-                                                onChange={(e) => setdat({ ...dat, mobile: e.target.value })} 
-                                                required 
-                                            />
-                                        </div>
-                                        <div className='form-group'>
-                                            <textarea 
-                                                placeholder='Tell me about your project...' 
-                                                value={dat.message} 
-                                                onChange={(e) => setdat({ ...dat, message: e.target.value })} 
-                                                required 
-                                            />
-                                        </div>
-                                        <button 
-                                            type='submit' 
-                                            className={`submit-btn ${isSubmitting ? 'submitting' : ''}`}
-                                            disabled={isSubmitting}
-                                        >
-                                            {isSubmitting ? 'Sending...' : 'Send Message'} 
-                                            <AiOutlineSend />
-                                        </button>
-                                    </form>
-                                </div>
-                                
-                                <div className='contact-divider'>
-                                    <span className='divider-text'>OR</span>
-                                </div>
-                                
-                                <div className='social-connect'>
-                                    <p className='social-title'>Connect with me directly</p>
-                                    <div className='social-links-contact'>
-                                        <a href='https://api.whatsapp.com/send/?phone=917047416015&text&app_absent=0' target="_blank" rel="noopener noreferrer" className='social-icon-contact whatsapp'>
-                                            <AiOutlineWhatsApp />
-                                        </a>
-                                        <a href='https://www.linkedin.com/in/shantanu-saha-5717b7148/' target="_blank" rel="noopener noreferrer" className='social-icon-contact linkedin'>
-                                            <AiFillLinkedin />
-                                        </a>
-                                        <a href='https://github.com/Sanuu05' target="_blank" rel="noopener noreferrer" className='social-icon-contact github'>
-                                            <AiFillGithub />
-                                        </a>
-                                        <a href='https://t.me/sanuu_mern' target="_blank" rel="noopener noreferrer" className='social-icon-contact telegram'>
-                                            <SiTelegram />
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!isEmailJsConfigured) {
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${form.name}`);
+      const body = encodeURIComponent(
+        `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.mobile || 'N/A'}\n\n${form.message}`
+      );
+      window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+      toast.info('Opening your email client to send directly to Shantanu.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: form.name,
+          from_email: form.email,
+          phone: form.mobile,
+          message: form.message,
+          to_name: 'Shantanu',
+        },
+        EMAILJS_PUBLIC_KEY
+      );
+      toast.success("Message sent! I'll get back to you shortly.");
+      setForm({ name: '', email: '', mobile: '', message: '' });
+    } catch (error) {
+      console.error('EmailJS error:', error);
+      toast.error('Could not send right now — please copy my email or reach out on LinkedIn.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <section id="contactme" className="section-block section-alt-surface" style={{ paddingBottom: 0 }}>
+      <div className="section-inner" style={{ paddingBottom: 88 }}>
+        <div className="contact-grid">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="section-index">05 // GET IN TOUCH</span>
+            <h2 className="section-title" style={{ textAlign: 'left', marginBottom: 16 }}>
+              Let&apos;s Build Something <span className="text-gradient">Outstanding</span>
+            </h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: '1.02rem', lineHeight: 1.75 }}>
+              Open to impactful Full-Stack &amp; React Native engineering roles, SaaS architecture work, and technical collaborations.
+            </p>
+
+            <div className="contact-direct-cards">
+              <div className="contact-info-chip">
+                <div className="contact-chip-left">
+                  <div className="contact-chip-icon">
+                    <HiOutlineMail size={20} />
+                  </div>
+                  <div>
+                    <div className="contact-chip-label">Email</div>
+                    <a href={`mailto:${PROFILE.email}`} className="contact-chip-val">
+                      {PROFILE.email}
+                    </a>
+                  </div>
                 </div>
-                <ToastContainer/>
-            </div>
-            
-            <div className='footer'>
-                <div className='container'>
-                    <div className='row align-items-center'>
-                        <div className='col-md-4 footleft'>
-                           <img src={logo} className='footerlogo' alt='Shantanu Saha - Portfolio' />
-                        </div>
-                        <div className='col-md-8 footright'>
-                            <p className='copyright-text'>
-                                © Copyright {new Date().getFullYear()} Shantanu Saha. All rights reserved.
-                            </p>
-                        </div>
-                    </div>
+                <button type="button" className="copy-email-btn" onClick={handleCopyEmail}>
+                  {copied ? <HiOutlineCheck /> : <HiOutlineClipboardCopy />}
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+
+              <div className="contact-info-chip">
+                <div className="contact-chip-left">
+                  <div className="contact-chip-icon">
+                    <HiOutlineLocationMarker size={20} />
+                  </div>
+                  <div>
+                    <div className="contact-chip-label">Location</div>
+                    <div className="contact-chip-val">{PROFILE.location}</div>
+                  </div>
                 </div>
+                <span className="tag-pill-cyan">IST · UTC+5:30</span>
+              </div>
             </div>
-        </section>
-    )
+
+            <div className="hero-social-row">
+              <span className="hero-social-label">SOCIALS //</span>
+              <a
+                href={PROFILE.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-pill li"
+                aria-label="LinkedIn"
+              >
+                <AiFillLinkedin />
+              </a>
+              <a
+                href={PROFILE.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-pill gh"
+                aria-label="GitHub"
+              >
+                <AiFillGithub />
+              </a>
+              <a
+                href={PROFILE.socials.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-pill wa"
+                aria-label="WhatsApp"
+              >
+                <AiOutlineWhatsApp />
+              </a>
+              <a
+                href={PROFILE.socials.telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-pill tg"
+                aria-label="Telegram"
+              >
+                <SiTelegram />
+              </a>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+          >
+            <SpotlightCard className="contact-form-card">
+              <h3>Send a Message</h3>
+              <form onSubmit={handleSubmit} autoComplete="off">
+                <div className="field-grid">
+                  <div className="field-group">
+                    <label htmlFor="contact-name" className="field-label">
+                      Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      className="field-control"
+                      placeholder="Your name"
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="field-group">
+                    <label htmlFor="contact-email" className="field-label">
+                      Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      className="field-control"
+                      placeholder="you@company.com"
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="field-group">
+                  <label htmlFor="contact-phone" className="field-label">
+                    Phone (optional)
+                  </label>
+                  <input
+                    id="contact-phone"
+                    type="tel"
+                    className="field-control"
+                    placeholder="+91 ..."
+                    value={form.mobile}
+                    onChange={(e) => setForm({ ...form, mobile: e.target.value })}
+                  />
+                </div>
+
+                <div className="field-group">
+                  <label htmlFor="contact-msg" className="field-label">
+                    Project or Opportunity Details
+                  </label>
+                  <textarea
+                    id="contact-msg"
+                    className="field-control"
+                    placeholder="Tell me about your team, role, or product idea..."
+                    value={form.message}
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    required
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="btn-primary-gradient"
+                  style={{ width: '100%' }}
+                  disabled={isSubmitting}
+                >
+                  <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
+                  <AiOutlineSend />
+                </button>
+              </form>
+            </SpotlightCard>
+          </motion.div>
+        </div>
+      </div>
+
+      <ToastContainer position="bottom-right" theme="dark" />
+
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <a href="#homee" className="brand-link">
+            <img src={logo} alt="Shantanu Saha" className="brand-logo" />
+            <span>{PROFILE.name}</span>
+          </a>
+
+          <div className="footer-links">
+            <a href="#service">Services</a>
+            <a href="#about">Experience</a>
+            <a href="#portfolio">Projects</a>
+            <a href="#Skill">Skills</a>
+            <a href={PROFILE.resumePath} download="Shantanu_Saha_Resume.pdf">
+              Resume
+            </a>
+          </div>
+
+          <p className="footer-copy" style={{ margin: 0 }}>
+            © {new Date().getFullYear()} {PROFILE.name} ·{' '}
+            <a href={PROFILE.website} style={{ color: 'var(--accent-cyan)' }}>
+              shantanusaha.in
+            </a>
+          </p>
+        </div>
+      </footer>
+    </section>
+  );
 }
 
-export default Contact
+export default Contact;

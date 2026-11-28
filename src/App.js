@@ -1,41 +1,79 @@
-import React, { useEffect } from "react";
-import Home from "./components/Home";
-import About from "./components/About";
-import Contact from "./components/Contact";
-import 'bootstrap/dist/css/bootstrap.min.css';
-import Navbar from "./components/Navbar";
-import Service from "./components/Service";
-import AOS from 'aos'
-import Skills from "./components/Skills";
-import Portfolio from "./components/Portfolio";
-import ScrollToTop from "./components/ScrollToTop";
-import 'aos/dist/aos.css';
+import React, { useCallback, useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { toast } from 'react-toastify';
+import Navbar from './components/Navbar';
+import Home from './components/Home';
+import Service from './components/Service';
+import About from './components/About';
+import Portfolio from './components/Portfolio';
+import Skills from './components/Skills';
+import Contact from './components/Contact';
+import ScrollToTop from './components/ScrollToTop';
+import CommandPalette from './components/CommandPalette';
+import { PROFILE } from './data/portfolioData';
 
 function App() {
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [accentTheme, setAccentTheme] = useState('default');
+
   useEffect(() => {
-    AOS.init({ once: true });
+    if (accentTheme === 'default') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', accentTheme);
+    }
+  }, [accentTheme]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const handleCopyEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      toast.success(`Copied ${PROFILE.email} to clipboard!`);
+    } catch {
+      window.location.href = `mailto:${PROFILE.email}`;
+    }
   }, []);
 
   return (
-    // <AnimatePresence>
-    //   <Routes>
-    //     <Route path="/" element={ <Home />} />
-    //     <Route path="/about" element={<About />} />
-    //     <Route path="/contact" element={<Contact />} />
-    //   </Routes>
-
-    // </AnimatePresence>
-    <div className="app">
-      <Navbar/>
-      <Home/>
-      <Service/>
-      <About/>
-      <Skills/>
-      <Portfolio/>
-      <Contact/>
-      <ScrollToTop/>
-    </div>
-
+    <MotionConfig reducedMotion="user">
+      <div className="app-shell">
+        <a href="#homee" className="skip-to-content">
+          Skip to main content
+        </a>
+        <Navbar onOpenCommandPalette={() => setCmdOpen(true)} />
+        <main>
+          <Home onOpenCommandPalette={() => setCmdOpen(true)} />
+          <Service />
+          <About />
+          <Portfolio
+            selectedProject={selectedProject}
+            onSelectProject={setSelectedProject}
+          />
+          <Skills />
+          <Contact />
+        </main>
+        <ScrollToTop />
+        <CommandPalette
+          isOpen={cmdOpen}
+          onClose={() => setCmdOpen(false)}
+          onSelectProject={setSelectedProject}
+          onCopyEmail={handleCopyEmail}
+          accentTheme={accentTheme}
+          onChangeTheme={setAccentTheme}
+        />
+      </div>
+    </MotionConfig>
   );
 }
 

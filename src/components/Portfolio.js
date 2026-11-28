@@ -1,138 +1,474 @@
-import React from 'react'
-import { BsFillArrowUpRightCircleFill, BsGithub, BsEye } from "react-icons/bs";
-import threejs from './img/3d.webp'
-import threejsLogo from './img/threejs.png'
-import savvy from './img/savvy.webp'
-import vite from './img/vite.png'
-import next from './img/nextjs.svg'
-import mat from './img/mat.png'
-import node from './img/node.svg'
-import expre from './img/express.png'
-import mongo from './img/mongo.svg'
-import lambda from './img/lambda.png'
-import redux from './img/redux.png'
-import razo from './img/razo.png'
-import s3 from './img/s3.png'
-import reactImg from './img/react.png'
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { BsFillArrowUpRightCircleFill, BsGithub } from 'react-icons/bs';
+import { HiOutlineX, HiOutlineDocumentText, HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';
+import SpotlightCard from './SpotlightCard';
+import { PROJECTS, OTHER_BUILDS } from '../data/portfolioData';
 
-function Portfolio() {
-    const portdata = [
-        {
-            img: savvy,
-            des: "A comprehensive e-commerce platform featuring user authentication, product management, shopping cart, secure payment processing with Razorpay, and a responsive admin dashboard for inventory control. Specialized in jewelry and fashion items.",
-            title: "Savvy Sutra",
-            url: "https://savvysutra.com",
-            category: "E-commerce jewelry",
-            skills: [
-                { name: "NextJs", img: next },
-                { name: 'Material UI', img: mat },
-                { name: "NodeJs", img: node },
-                { name: "ExpressJS", img: expre },
-                { name: "MongoDB", img: mongo },
-                { name: "Aws lambda", img: lambda },
-                { name: "Redux", img: redux },
-                { name: 'Razorpay', img: razo },
-                { name: "aws s3", img: s3 }
-            ],
-            button: "View Project",
-            highlights: ["Full-stack E-commerce", "Payment Integration", "Admin Dashboard", "Real-time Updates"]
-        },
-        {
-            img: threejs,
-            des: "An innovative 3D shoe customization platform built with Three.js and React, allowing users to design personalized footwear with real-time 3D visualization, color customization, and interactive design tools.",
-            title: "Shoe Customization",
-            url: "https://shoecustomized.shantanusaha.in",
-            category: "3D/Interactive",
-            skills: [
-                { name: 'Vite', img: vite },
-                { name: "ReactJs", img: reactImg },
-                { name: 'ThreeJs', img: threejsLogo },
-                { name: 'Material-UI', img: mat }
-            ],
-            button: "View Project",
-            github: "https://github.com/Sanuu05/3D-Shoe-Customisation",
-            highlights: ["3D Visualization", "Real-time Customization", "Interactive Design", "Modern UI/UX"]
-        },
-        // ── Commented out (preserved for future use) ──
-        // { title: "Foodooze",          category: "Food & Dining"    },
-        // { title: "Foodooze Mobile",   category: "Mobile App"       },
-        // { title: "Messager",          category: "Mobile App"       },
-        // { title: "Cariva",            category: "Transportation"   },
-        // { title: "Messenger Web",     category: "Communication"    },
-        // { title: "AI News Web App",   category: "AI/News"         },
-    ]
+const FILTER_TABS = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'enterprise', label: 'Enterprise & SaaS' },
+  { id: 'mobile', label: 'Mobile Apps' },
+  { id: 'web', label: 'Web & 3D' },
+];
 
+function ProjectMockup({ type }) {
+  if (type === 'vantara') {
     return (
-        <section id='portfolio' className='portfolio-section'>
-            <div className='portfolio'>
-                <div className='container portfolio-container'>
-                    <div className='portfolio-header' data-aos="fade-up" data-aos-duration="1000">
-                        <p className='portfolio-subtitle'>My Work</p>
-                        <h2 className='portfolio-title'>Featured Projects</h2>
-                        <p className='portfolio-description'>
-                            A showcase of my best work across different domains, demonstrating
-                            full-stack development capabilities and innovative solutions.
-                        </p>
-                    </div>
+      <div
+        className="mockup-canvas"
+        style={{
+          background: 'radial-gradient(circle at 80% 20%, rgba(14,251,216,0.18), transparent 60%), #0c1628',
+        }}
+      >
+        <svg viewBox="0 0 320 175" width="100%" height="100%" fill="none" aria-hidden="true">
+          <rect x="16" y="14" width="176" height="148" rx="10" fill="#132038" stroke="rgba(14,251,216,0.28)" />
+          <text x="28" y="34" fontSize="9" fill="#0EFBD8" fontFamily="JetBrains Mono, monospace">VANTARA FIELD CARE</text>
+          <rect x="28" y="44" width="152" height="28" rx="6" fill="rgba(14,251,216,0.08)" />
+          <text x="36" y="61" fontSize="8.5" fill="#f8fafc" fontFamily="Inter, sans-serif">Clinical Protocol · Zone B</text>
+          <rect x="28" y="80" width="72" height="36" rx="6" fill="rgba(243,102,55,0.12)" stroke="rgba(243,102,55,0.3)" />
+          <text x="36" y="96" fontSize="8" fill="#ff8a5b" fontFamily="JetBrains Mono, monospace">ASSET</text>
+          <text x="36" y="109" fontSize="9" fill="#f8fafc" fontFamily="Inter, sans-serif">3,000 ac</text>
+          <rect x="108" y="80" width="72" height="36" rx="6" fill="rgba(255,255,255,0.04)" />
+          <text x="116" y="96" fontSize="8" fill="#0EFBD8" fontFamily="JetBrains Mono, monospace">SYNC</text>
+          <text x="116" y="109" fontSize="9" fill="#f8fafc" fontFamily="Inter, sans-serif">Offline OK</text>
+          <rect x="28" y="124" width="152" height="26" rx="6" fill="rgba(255,255,255,0.04)" />
+          <text x="36" y="140" fontSize="8" fill="#94a3b8" fontFamily="JetBrains Mono, monospace">iOS &amp; Android · React Native</text>
 
-                    <div className='portfolio-grid'>
-                        {portdata.map((project, index) => (
-                            <div
-                                key={index}
-                                className='project-card'
-                                data-aos="fade-up"
-                                data-aos-duration="1000"
-                                data-aos-delay={index * 100}
-                            >
-                                <div className='project-image'>
-                                    <img src={project.img} alt={project.title} />
-                                    <div className='project-overlay'>
-                                        <div className='project-actions'>
-                                            <a href={project.url} target="_blank" rel="noopener noreferrer" className='action-btn view-btn'>
-                                                <BsEye />
-                                            </a>
-                                            {project.github && (
-                                                <a href={project.github} target="_blank" rel="noopener noreferrer" className='action-btn github-btn'>
-                                                    <BsGithub />
-                                                </a>
-                                            )}
-                                        </div>
-                                    </div>
-                                </div>
+          <rect x="206" y="24" width="96" height="136" rx="14" fill="#16233d" stroke="rgba(243,102,55,0.35)" />
+          <rect x="236" y="31" width="36" height="4" rx="2" fill="#0b1120" />
+          <rect x="216" y="44" width="76" height="36" rx="7" fill="rgba(14,251,216,0.12)" />
+          <text x="224" y="64" fontSize="8.5" fill="#0EFBD8" fontFamily="JetBrains Mono, monospace">Vet Rounds</text>
+          <rect x="216" y="88" width="76" height="16" rx="4" fill="rgba(255,255,255,0.07)" />
+          <rect x="216" y="110" width="76" height="16" rx="4" fill="rgba(255,255,255,0.05)" />
+          <rect x="216" y="132" width="76" height="16" rx="4" fill="rgba(243,102,55,0.22)" />
+        </svg>
+      </div>
+    );
+  }
 
-                                <div className='project-content'>
-                                    <div className='project-category'>{project.category}</div>
-                                    <h3 className='project-title'>{project.title}</h3>
-                                    <p className='project-description'>{project.des}</p>
+  if (type === 'saas') {
+    return (
+      <div
+        className="mockup-canvas"
+        style={{
+          background: 'radial-gradient(circle at 20% 20%, rgba(243,102,55,0.2), transparent 60%), #0d1527',
+        }}
+      >
+        <svg viewBox="0 0 320 175" width="100%" height="100%" fill="none" aria-hidden="true">
+          <rect x="14" y="14" width="292" height="148" rx="10" fill="#131d34" stroke="rgba(243,102,55,0.3)" />
+          <rect x="14" y="14" width="66" height="148" rx="10" fill="#0e1629" />
+          <circle cx="30" cy="30" r="4" fill="#ff5f57" />
+          <circle cx="42" cy="30" r="4" fill="#febc2e" />
+          <circle cx="54" cy="30" r="4" fill="#28c840" />
+          <rect x="24" y="48" width="46" height="8" rx="3" fill="rgba(243,102,55,0.45)" />
+          <rect x="24" y="64" width="46" height="8" rx="3" fill="rgba(255,255,255,0.1)" />
+          <rect x="24" y="80" width="46" height="8" rx="3" fill="rgba(255,255,255,0.1)" />
+          <rect x="24" y="96" width="46" height="8" rx="3" fill="rgba(255,255,255,0.1)" />
 
-                                    <div className='project-highlights'>
-                                        {project.highlights.map((highlight, idx) => (
-                                            <span key={idx} className='highlight-tag'>{highlight}</span>
-                                        ))}
-                                    </div>
+          <text x="94" y="34" fontSize="9.5" fill="#f8fafc" fontFamily="Space Grotesk, sans-serif" fontWeight="700">
+            Enterprise SaaS Workspace
+          </text>
+          <rect x="94" y="44" width="62" height="36" rx="6" fill="rgba(14,251,216,0.1)" stroke="rgba(14,251,216,0.25)" />
+          <rect x="164" y="44" width="62" height="36" rx="6" fill="rgba(243,102,55,0.12)" stroke="rgba(243,102,55,0.28)" />
+          <rect x="234" y="44" width="60" height="36" rx="6" fill="rgba(168,85,247,0.12)" stroke="rgba(168,85,247,0.28)" />
 
-                                    <div className='project-skills'>
-                                        {project.skills.map((skill, idx) => (
-                                            <div key={idx} className='skill-tag'>
-                                                <img src={skill.img} alt={skill.name} />
-                                                <span>{skill.name}</span>
-                                            </div>
-                                        ))}
-                                    </div>
+          <rect x="94" y="90" width="200" height="58" rx="8" fill="#0b1222" />
+          <path d="M106 134 L140 120 L174 126 L210 105 L246 112 L282 96" stroke="#0EFBD8" strokeWidth="2.2" fill="none" />
+          <circle cx="210" cy="105" r="3.5" fill="#F36637" />
+          <circle cx="282" cy="96" r="3.5" fill="#0EFBD8" />
+        </svg>
+      </div>
+    );
+  }
 
-                                    <div className='project-footer'>
-                                        <a href={project.url} target="_blank" rel="noopener noreferrer" className='project-link'>
-                                            {project.button} <BsFillArrowUpRightCircleFill />
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </div>
-        </section>
-    )
+  if (type === 'clubmilli') {
+    return (
+      <div
+        className="mockup-canvas"
+        style={{
+          background: 'radial-gradient(circle at 50% 15%, rgba(168,85,247,0.22), transparent 60%), #0d1427',
+        }}
+      >
+        <svg viewBox="0 0 320 175" width="100%" height="100%" fill="none" aria-hidden="true">
+          <rect x="50" y="14" width="102" height="150" rx="16" fill="#151f37" stroke="rgba(168,85,247,0.4)" />
+          <text x="64" y="38" fontSize="9" fill="#c084fc" fontFamily="JetBrains Mono, monospace">CLUB MILLI</text>
+          <rect x="62" y="48" width="78" height="40" rx="8" fill="rgba(14,251,216,0.1)" />
+          <text x="70" y="66" fontSize="8" fill="#0EFBD8" fontFamily="Inter, sans-serif">Order #CM-409</text>
+          <text x="70" y="79" fontSize="8" fill="#cbd5e1" fontFamily="Inter, sans-serif">Out for Pickup</text>
+          <rect x="62" y="96" width="78" height="18" rx="5" fill="rgba(255,255,255,0.06)" />
+          <rect x="62" y="120" width="78" height="24" rx="6" fill="rgba(243,102,55,0.25)" />
+          <text x="76" y="135" fontSize="8" fill="#fff" fontFamily="Inter, sans-serif">Track Driver</text>
+
+          <rect x="172" y="32" width="124" height="114" rx="12" fill="#111a2e" stroke="rgba(14,251,216,0.25)" />
+          <text x="184" y="54" fontSize="8.5" fill="#0EFBD8" fontFamily="JetBrains Mono, monospace">LIVE TRACKING</text>
+          <circle cx="192" cy="76" r="5" fill="#0EFBD8" />
+          <line x1="192" y1="81" x2="192" y2="100" stroke="rgba(14,251,216,0.4)" strokeDasharray="3 3" />
+          <circle cx="192" cy="105" r="5" fill="#F36637" />
+          <line x1="192" y1="110" x2="192" y2="128" stroke="rgba(255,255,255,0.2)" strokeDasharray="3 3" />
+          <circle cx="192" cy="133" r="5" fill="rgba(255,255,255,0.2)" />
+          <text x="205" y="79" fontSize="8.5" fill="#f8fafc" fontFamily="Inter, sans-serif">Pickup Scheduled</text>
+          <text x="205" y="108" fontSize="8.5" fill="#ff8a5b" fontFamily="Inter, sans-serif">Washing &amp; Care</text>
+          <text x="205" y="136" fontSize="8.5" fill="#94a3b8" fontFamily="Inter, sans-serif">Delivered</text>
+        </svg>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className="mockup-canvas"
+      style={{
+        background: 'radial-gradient(circle at 80% 80%, rgba(14,251,216,0.16), transparent 55%), #0d1629',
+      }}
+    >
+      <svg viewBox="0 0 320 175" width="100%" height="100%" fill="none" aria-hidden="true">
+        <rect x="18" y="16" width="284" height="144" rx="10" fill="#131f37" stroke="rgba(14,251,216,0.28)" />
+        <rect x="18" y="16" width="284" height="24" rx="10" fill="#0f172a" />
+        <text x="32" y="32" fontSize="8.5" fill="#0EFBD8" fontFamily="JetBrains Mono, monospace">RxCare · Next.js + React Query</text>
+        <rect x="32" y="52" width="154" height="22" rx="6" fill="rgba(255,255,255,0.06)" />
+        <text x="42" y="66" fontSize="8" fill="#94a3b8" fontFamily="Inter, sans-serif">Search medicines &amp; Rx...</text>
+        <rect x="196" y="52" width="92" height="22" rx="6" fill="rgba(243,102,55,0.25)" />
+        <text x="212" y="66" fontSize="8" fill="#ff8a5b" fontFamily="Inter, sans-serif">Upload Rx</text>
+
+        <rect x="32" y="84" width="80" height="62" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" />
+        <rect x="120" y="84" width="80" height="62" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" />
+        <rect x="208" y="84" width="80" height="62" rx="8" fill="rgba(14,251,216,0.08)" stroke="rgba(14,251,216,0.28)" />
+        <text x="44" y="114" fontSize="8" fill="#f8fafc" fontFamily="Inter, sans-serif">Fast Cache</text>
+        <text x="132" y="114" fontSize="8" fill="#f8fafc" fontFamily="Inter, sans-serif">Rx Verify</text>
+        <text x="220" y="114" fontSize="8" fill="#0EFBD8" fontFamily="Inter, sans-serif">Checkout</text>
+      </svg>
+    </div>
+  );
 }
 
-export default Portfolio
+function Portfolio({ selectedProject, onSelectProject }) {
+  const [filter, setFilter] = useState('all');
+
+  const visibleProjects =
+    filter === 'all'
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.filterGroup === filter);
+
+  const selectedIndex = selectedProject
+    ? PROJECTS.findIndex((p) => p.id === selectedProject.id)
+    : -1;
+
+  const stepProject = (dir) => {
+    if (selectedIndex < 0) return;
+    const nextIdx = (selectedIndex + dir + PROJECTS.length) % PROJECTS.length;
+    onSelectProject(PROJECTS[nextIdx]);
+  };
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onSelectProject(null);
+    };
+    if (selectedProject) {
+      window.addEventListener('keydown', onKeyDown);
+      document.body.style.overflow = 'hidden';
+    }
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [selectedProject, onSelectProject]);
+
+  return (
+    <section id="portfolio" className="section-block section-alt-surface">
+      <div className="section-inner">
+        <motion.div
+          className="section-header-editorial"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div>
+            <span className="section-index">03 // SELECTED WORK</span>
+            <h2 className="section-title">
+              Featured <span className="text-gradient">Projects</span>
+            </h2>
+          </div>
+          <p className="section-editorial-copy">
+            Enterprise wildlife systems, SaaS modules, consumer mobile apps, and real-time 3D web experiences. Click any project to open the engineering case study.
+          </p>
+        </motion.div>
+
+        <div className="filter-tabs-row" style={{ justifyContent: 'flex-start' }} role="tablist" aria-label="Filter projects">
+          {FILTER_TABS.map((tab) => {
+            const active = filter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                className={`tab-pill-btn ${active ? 'active' : ''}`}
+                onClick={() => setFilter(tab.id)}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="projectFilterPill"
+                    className="tab-pill-bg"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="tab-pill-label">{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Asymmetric Bento Grid */}
+        <motion.div layout className="bento-projects-grid">
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project, index) => {
+              const isFlagshipBento = filter === 'all' && index < 2;
+              return (
+                <motion.div
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.97, y: 16 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.3 }}
+                  className={isFlagshipBento ? 'bento-span-wide' : ''}
+                >
+                  <SpotlightCard
+                    className={`project-card-modern ${isFlagshipBento ? 'project-card-flagship' : ''}`}
+                  >
+                    <div className="project-thumb">
+                      <span className="project-thumb-badge">
+                        {project.metricBadge || project.category}
+                      </span>
+                      {project.image ? (
+                        <img src={project.image} alt={project.title} loading="lazy" />
+                      ) : (
+                        <ProjectMockup type={project.mockupType} />
+                      )}
+                    </div>
+
+                    <div className="project-body">
+                      <span className="project-sub">{project.subtitle}</span>
+                      <h3 className="project-heading">{project.title}</h3>
+                      <p className="project-desc">{project.summary}</p>
+
+                      {isFlagshipBento && (
+                        <ul className="flagship-bullets">
+                          {project.impact.slice(0, 2).map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      )}
+
+                      <div className="project-stack-row">
+                        {project.skills.slice(0, isFlagshipBento ? 7 : 5).map((tech) => (
+                          <span key={tech} className="stack-chip">
+                            {tech}
+                          </span>
+                        ))}
+                        {project.skills.length > (isFlagshipBento ? 7 : 5) && (
+                          <span className="stack-chip">
+                            +{project.skills.length - (isFlagshipBento ? 7 : 5)}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="project-footer-bar">
+                        <button
+                          type="button"
+                          className="project-btn-link"
+                          onClick={() => onSelectProject(project)}
+                        >
+                          <HiOutlineDocumentText />
+                          <span>Read Case Study</span>
+                        </button>
+
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                          {project.githubUrl && (
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="project-btn-link"
+                              aria-label={`${project.title} GitHub repository`}
+                            >
+                              <BsGithub />
+                            </a>
+                          )}
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="project-btn-link"
+                            >
+                              <span>Live</span>
+                              <BsFillArrowUpRightCircleFill />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
+
+        <motion.div
+          className="other-builds-strip"
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.45 }}
+        >
+          <span className="other-builds-label">Also Delivered Across:</span>
+          {OTHER_BUILDS.map((build) => (
+            <span key={build} className="tag-pill-cyan">
+              {build}
+            </span>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Right-Hand Slide-Over Case Study Drawer */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            className="drawer-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => onSelectProject(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="case-study-title"
+          >
+            <motion.aside
+              className="drawer-panel"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="drawer-topbar">
+                <div className="drawer-nav-group">
+                  <button
+                    type="button"
+                    className="drawer-icon-btn"
+                    onClick={() => stepProject(-1)}
+                    aria-label="Previous project"
+                  >
+                    <HiOutlineChevronLeft />
+                  </button>
+                  <span className="drawer-counter">
+                    {selectedIndex + 1} / {PROJECTS.length}
+                  </span>
+                  <button
+                    type="button"
+                    className="drawer-icon-btn"
+                    onClick={() => stepProject(1)}
+                    aria-label="Next project"
+                  >
+                    <HiOutlineChevronRight />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  className="drawer-icon-btn"
+                  onClick={() => onSelectProject(null)}
+                  aria-label="Close case study"
+                >
+                  <HiOutlineX />
+                </button>
+              </div>
+
+              <div className="drawer-visual">
+                {selectedProject.image ? (
+                  <img src={selectedProject.image} alt={selectedProject.title} />
+                ) : (
+                  <ProjectMockup type={selectedProject.mockupType} />
+                )}
+              </div>
+
+              <span className="section-eyebrow" style={{ marginBottom: 10 }}>
+                {selectedProject.category} · {selectedProject.subtitle}
+              </span>
+              <h3 id="case-study-title" style={{ fontSize: '1.7rem', marginBottom: 6 }}>
+                {selectedProject.title}
+              </h3>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--accent-cyan)', marginBottom: 16 }}>
+                {selectedProject.role}
+              </p>
+
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.97rem', lineHeight: 1.72 }}>
+                {selectedProject.summary}
+              </p>
+
+              <h4 style={{ fontSize: '0.95rem', marginTop: 24, color: 'var(--text-primary)' }}>
+                Engineering Contributions &amp; Impact
+              </h4>
+              <ul className="modal-impact-list">
+                {selectedProject.impact.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+
+              <h4 style={{ fontSize: '0.92rem', marginBottom: 10 }}>Highlights</h4>
+              <div className="tag-row" style={{ marginBottom: 20 }}>
+                {selectedProject.highlights.map((h) => (
+                  <span key={h} className="tag-pill-orange">
+                    {h}
+                  </span>
+                ))}
+              </div>
+
+              <h4 style={{ fontSize: '0.92rem', marginBottom: 10 }}>Technology Stack</h4>
+              <div className="tag-row" style={{ marginBottom: 28 }}>
+                {selectedProject.skills.map((tech) => (
+                  <span key={tech} className="stack-chip">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              {(selectedProject.liveUrl || selectedProject.githubUrl) && (
+                <div className="hero-cta-group" style={{ marginBottom: 0 }}>
+                  {selectedProject.liveUrl && (
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary-gradient"
+                    >
+                      <span>Visit Live Site</span>
+                      <BsFillArrowUpRightCircleFill />
+                    </a>
+                  )}
+                  {selectedProject.githubUrl && (
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-secondary-glass"
+                    >
+                      <BsGithub />
+                      <span>View Source</span>
+                    </a>
+                  )}
+                </div>
+              )}
+            </motion.aside>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
+
+export default Portfolio;

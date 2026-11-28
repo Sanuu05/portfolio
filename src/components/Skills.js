@@ -1,147 +1,179 @@
-import React, { useState } from 'react'
-import html from '../components/img/html.png'
-import css from '../components/img/css.png'
-import java from '../components/img/java.png'
-import react from '../components/img/react.png'
-import node from '../components/img/node.svg'
-import mongo from '../components/img/mongo.svg'
-import git from '../components/img/git.png'
-import fire from '../components/img/fire.png'
-import boot from '../components/img/boot.svg'
-import mat from '../components/img/mat.png'
-import sass from '../components/img/sass.png'
-import expre from '../components/img/express.png'
-import mysql from '../components/img/mysql.png'
-import redux from '../components/img/redux.png'
-import vite from '../components/img/vite.png'
-import docker from '../components/img/docker.png'
-import redis from '../components/img/redis.png'
-import jira from '../components/img/jira.png'
-import ec2 from '../components/img/ec2.png'
-import lambda from '../components/img/lambda.png'
-import s3 from '../components/img/s3.png'
-import nextjs from '../components/img/nextjs.svg'
-import typescript from '../components/img/typescript.svg'
-import figma from '../components/img/figma.png'
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  SiReact,
+  SiNextdotjs,
+  SiTypescript,
+  SiJavascript,
+  SiRedux,
+  SiReactquery,
+  SiTailwindcss,
+  SiMui,
+  SiBootstrap,
+  SiSass,
+  SiNodedotjs,
+  SiExpress,
+  SiNestjs,
+  SiGraphql,
+  SiPrisma,
+  SiMongodb,
+  SiPostgresql,
+  SiFirebase,
+  SiRedis,
+  SiDocker,
+  SiGit,
+  SiPostman,
+  SiNetlify,
+  SiApple,
+  SiAndroid,
+  SiGooglemaps,
+} from 'react-icons/si';
+import { FaAws } from 'react-icons/fa';
+import { TbApi } from 'react-icons/tb';
+import SpotlightCard from './SpotlightCard';
+import { SKILL_GROUPS } from '../data/portfolioData';
 
-const POSTGRES_LOGO = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg'
-const TAILWIND_LOGO = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg'
-const REACT_NATIVE_LOGO = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/reactnative/reactnative-original.svg'
+const SKILL_ICON_MAP = {
+  reactnative: { Icon: SiReact, color: '#61dafb' },
+  apple: { Icon: SiApple, color: '#e2e8f0' },
+  android: { Icon: SiAndroid, color: '#3ddc84' },
+  maps: { Icon: SiGooglemaps, color: '#fbbc04' },
+  react: { Icon: SiReact, color: '#61dafb' },
+  nextjs: { Icon: SiNextdotjs, color: '#ffffff' },
+  typescript: { Icon: SiTypescript, color: '#3178c6' },
+  javascript: { Icon: SiJavascript, color: '#f7df1e' },
+  redux: { Icon: SiRedux, color: '#764abc' },
+  reactquery: { Icon: SiReactquery, color: '#ff4154' },
+  tailwind: { Icon: SiTailwindcss, color: '#38bdf8' },
+  mui: { Icon: SiMui, color: '#007fff' },
+  bootstrap: { Icon: SiBootstrap, color: '#7952b3' },
+  sass: { Icon: SiSass, color: '#cc6699' },
+  nodejs: { Icon: SiNodedotjs, color: '#5fa04e' },
+  express: { Icon: SiExpress, color: '#e2e8f0' },
+  nestjs: { Icon: SiNestjs, color: '#e0234e' },
+  rest: { Icon: TbApi, color: '#0efbd8' },
+  graphql: { Icon: SiGraphql, color: '#e10098' },
+  prisma: { Icon: SiPrisma, color: '#cbd5e1' },
+  mongodb: { Icon: SiMongodb, color: '#47a248' },
+  postgresql: { Icon: SiPostgresql, color: '#4169e1' },
+  firebase: { Icon: SiFirebase, color: '#ffca28' },
+  redis: { Icon: SiRedis, color: '#dc382d' },
+  aws: { Icon: FaAws, color: '#ff9900' },
+  docker: { Icon: SiDocker, color: '#2496ed' },
+  git: { Icon: SiGit, color: '#f05032' },
+  postman: { Icon: SiPostman, color: '#ff6c37' },
+  netlify: { Icon: SiNetlify, color: '#00c7b7' },
+};
 
-const skillCategories = [
-    {
-        category: "Frontend Development",
-        skills: [
-            { logo: html, title: 'HTML5' },
-            { logo: css, title: 'CSS3' },
-            { logo: TAILWIND_LOGO, title: 'Tailwind CSS' },
-            { logo: sass, title: 'SASS' },
-            { logo: java, title: 'JavaScript' },
-            { logo: typescript, title: 'TypeScript' },
-            { logo: react, title: 'React.js' },
-            { logo: REACT_NATIVE_LOGO, title: 'React Native' },
-            { logo: nextjs, title: 'Next.js' },
-            { logo: redux, title: 'Redux Toolkit' },
-            { logo: boot, title: 'Bootstrap' },
-            { logo: mat, title: 'Material UI' },
-            { logo: vite, title: 'Vite' },
-            { logo: figma, title: 'Figma' }
-        ]
-    },
-    {
-        category: "Backend Development",
-        skills: [
-            { logo: node, title: 'Node.js' },
-            { logo: expre, title: 'Express.js' },
-            { logo: mongo, title: 'MongoDB' },
-            { logo: POSTGRES_LOGO, title: 'PostgreSQL' },
-            { logo: mysql, title: 'MySQL' },
-            { logo: fire, title: 'Firebase' },
-            { logo: redis, title: 'Redis' }
-        ]
-    },
-    {
-        category: "DevOps & Tools",
-        skills: [
-            { logo: git, title: 'Git & GitHub' },
-            { logo: docker, title: 'Docker' },
-            { logo: jira, title: 'Jira' },
-            { logo: ec2, title: 'AWS EC2' },
-            { logo: s3, title: 'AWS S3' },
-            { logo: lambda, title: 'AWS Lambda' }
-        ]
-    }
-]
+const TABS = [
+  { id: 'All', label: 'All Stack' },
+  ...SKILL_GROUPS.map((g) => ({ id: g.id, label: g.label })),
+];
 
 function Skills() {
-    const [activeFilter, setActiveFilter] = useState('Frontend Development');
-    
-    const filterCategories = ['Frontend Development', 'Backend Development', 'DevOps & Tools'];
-    
-    const filteredCategories = activeFilter 
-        ? skillCategories.filter(category => category.category === activeFilter)
-        : skillCategories;
+  const [activeTab, setActiveTab] = useState('All');
 
-    return (
-        <section id='Skill' className='skills-section'>
-            <div className='container skills-container'>
-                <div className='skills-header' data-aos="fade-up" data-aos-duration="1000">
-                    <p className='skills-subtitle'>Skills</p>
-                    <h2 className='skills-title'>My Skills</h2>
-                    <p className='skills-description'>
-                        Technologies and tools I use to build modern applications
-                    </p>
+  const visibleGroups =
+    activeTab === 'All'
+      ? SKILL_GROUPS
+      : SKILL_GROUPS.filter((group) => group.id === activeTab);
+
+  return (
+    <section id="Skill" className="section-block">
+      <div className="section-inner">
+        <motion.div
+          className="section-header-editorial"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div>
+            <span className="section-index">04 // TECHNICAL STACK</span>
+            <h2 className="section-title">
+              Tools &amp; <span className="text-gradient">Technologies</span>
+            </h2>
+          </div>
+          <p className="section-editorial-copy">
+            Battle-tested across React Native mobile releases, Next.js storefronts, NestJS + GraphQL + Prisma backends, and AWS/Docker cloud workflows.
+          </p>
+        </motion.div>
+
+        <div className="filter-tabs-row" style={{ justifyContent: 'flex-start' }} role="tablist" aria-label="Skill categories">
+          {TABS.map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                className={`tab-pill-btn ${active ? 'active' : ''}`}
+                onClick={() => setActiveTab(tab.id)}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="skillsTabPill"
+                    className="tab-pill-bg"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="tab-pill-label">{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22 }}
+            style={{ display: 'flex', flexDirection: 'column', gap: 38 }}
+          >
+            {visibleGroups.map((group) => (
+              <div key={group.id}>
+                <div className="skills-group-banner">
+                  <h3 className="skills-group-title">{group.label}</h3>
+                  <span className="skills-group-tagline">{group.tagline}</span>
                 </div>
-                
-                <div className='skills-filter' data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
-                    {filterCategories.map((filter, index) => (
-                        <button
-                            key={index}
-                            className={`filter-btn ${activeFilter === filter ? 'active' : ''}`}
-                            onClick={() => setActiveFilter(filter)}
-                        >
-                            {filter}
-                        </button>
-                    ))}
-                </div>
-                
-                {filteredCategories.map((category, categoryIndex) => (
-                    <div key={categoryIndex} className='skill-category-wrapper' data-aos="fade-up" data-aos-duration="1000">
-                        <div className='skill-category'>
-                            <div className='category-header'>
-                                <h3 className='category-title' data-aos="fade-left" data-aos-duration="1000">
-                                    {category.category}
-                                </h3>
+
+                <div className="skills-grid-modern">
+                  {group.items.map((skill, idx) => {
+                    const iconMeta = SKILL_ICON_MAP[skill.iconKey] || { Icon: TbApi, color: '#0efbd8' };
+                    const IconComp = iconMeta.Icon;
+
+                    return (
+                      <motion.div
+                        key={skill.name}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.22, delay: Math.min(idx * 0.02, 0.2) }}
+                      >
+                        <SpotlightCard className="skill-card-modern">
+                          <div className="skill-icon-wrap" style={{ color: iconMeta.color }} aria-hidden="true">
+                            <IconComp />
+                          </div>
+                          <div className="skill-meta">
+                            <div className="skill-name" title={skill.name}>
+                              {skill.name}
                             </div>
-                            <div className='skills-grid'>
-                                {category.skills.map((skill, skillIndex) => (
-                                    <div key={skillIndex} className='skill-card' data-aos="zoom-in" data-aos-duration="600" data-aos-delay={Math.min(skillIndex * 80, 400)}>
-                                        <div className='skill-card-header'>
-                                            <div className='skill-logo'>
-                                                <img src={skill.logo} alt={skill.title} />
-                                            </div>
-                                            <div className='skill-info'>
-                                                <h4 className='skill-title'>{skill.title}</h4>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                ))}
-                
-                <div className='skills-summary' data-aos="fade-up" data-aos-duration="1000">
-                    <div className='summary-card'>
-                        <h3>Ready to Build Something Amazing?</h3>
-                        <p>
-                            Let's discuss how we can bring your ideas to life.
-                        </p>
-                    </div>
+                            <div className="skill-level">{skill.level}</div>
+                          </div>
+                        </SpotlightCard>
+                      </motion.div>
+                    );
+                  })}
                 </div>
-            </div>
-        </section>
-    )
+              </div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
 }
 
-export default Skills
+export default Skills;

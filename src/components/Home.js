@@ -1,116 +1,214 @@
-import React, { useEffect } from 'react'
-import { gsap } from "gsap";
+import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import { AiOutlineWhatsApp, AiFillLinkedin, AiFillGithub } from 'react-icons/ai';
+import { SiTelegram } from 'react-icons/si';
+import { HiOutlineDownload } from 'react-icons/hi';
+import { FiArrowRight, FiCommand } from 'react-icons/fi';
 import HeroAnimation from './HeroAnimation';
-import { AiOutlineWhatsApp, AiFillLinkedin, AiFillGithub } from "react-icons/ai";
-import { SiTelegram } from "react-icons/si";
+import { AnimatedCounter, TiltFrame, MagneticAction } from './MotionPrimitives';
+import { PROFILE } from '../data/portfolioData';
 
-function Home() {
-    useEffect(() => {
-        var tl = gsap.timeline();
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.07, delayChildren: 0.04 },
+  },
+};
 
-        tl.from('.navitem', {
-            stagger: .3,
-            duration: 1,
-            y: 20,
-            delay: 0,
-            ease: 'Expo.easeInOut',
-            opacity: 0
-        })
-        .from('#smline', {
-            width: 0,
-            delay:1.2,
-            duration: 1,
-            ease: 'Expo.easeInOut',
-        }, '-=2')
-        .from('.leftitem', {
-            stagger: .3,
-            delay:1.3,
-            duration: 2,
-            y: 20,
-            ease: 'Expo.easeInOut',
-            opacity: 0
-        }, '-=2')
-    }, [])
+const itemVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
-    return (
-        <section id="homee" className="home-section">
-            <div className="container">
-                <div className="home-content">
+const MARQUEE_ITEMS = [
+  'React Native',
+  'Next.js',
+  'TypeScript',
+  'NestJS',
+  'GraphQL',
+  'Prisma',
+  'Node.js',
+  'PostgreSQL',
+  'MongoDB Atlas',
+  'Redis',
+  'React Query',
+  'AWS & Docker',
+  'iOS & Android Stores',
+  'Google Maps SDK',
+];
 
-                    {/* ── Left: Text ── */}
-                    <div className="home-left">
-                        <div className="home-text-content">
-                            <div className="greeting-line" id="smline"></div>
+function useBengaluruTime() {
+  const [time, setTime] = useState('');
 
-                            <h4 className="greeting-text leftitem">Hello, I'm 👋</h4>
-                            <h1 className="hero-name leftitem">Shantanu Saha</h1>
+  useEffect(() => {
+    const update = () => {
+      try {
+        setTime(
+          new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true,
+          }).format(new Date())
+        );
+      } catch {
+        setTime('IST');
+      }
+    };
+    update();
+    const id = setInterval(update, 30000);
+    return () => clearInterval(id);
+  }, []);
 
-                            <h2 className="hero-title leftitem">
-                                <span className="accent-text">Full-Stack &amp; React Native Developer</span> — MERN Stack,{' '}
-                                <span className="accent-text">Next.js</span> &amp; <span className="accent-text">React Native</span> from{' '}
-                                <span className="accent-text">India.</span>
-                            </h2>
-
-                            <p className="hero-description leftitem">
-                                3+ years building enterprise-grade web &amp; mobile apps. Currently a Software Engineer at <strong>Trellisys.Net</strong>.
-                            </p>
-
-                            <div className="hero-cta-row leftitem" style={{ marginTop: '10px' }}>
-                                <a href='/#contactme' className='cta-button' id="hero-cta-btn">
-                                    <span className="cta-shimmer" />
-                                    <span className="cta-text-full">Let's Build Something Amazing</span>
-                                    <span className="cta-text-short">Let's Connect</span>
-                                    <span className="cta-arrow">→</span>
-                                </a>
-                            </div>
-
-                            {/* Stats row */}
-                            <div className="hero-stats leftitem">
-                                <div className="hero-stat">
-                                    <span className="hero-stat-num">3+</span>
-                                    <span className="hero-stat-label">Years Exp.</span>
-                                </div>
-                                <div className="hero-stat-divider" />
-                                <div className="hero-stat">
-                                    <span className="hero-stat-num">10+</span>
-                                    <span className="hero-stat-label">Projects</span>
-                                </div>
-                                <div className="hero-stat-divider" />
-                                <div className="hero-stat">
-                                    <span className="hero-stat-num">2</span>
-                                    <span className="hero-stat-label">Companies</span>
-                                </div>
-                            </div>
-
-                            {/* Social Links — horizontal row below stats */}
-                            <div className="hero-socials leftitem">
-                                <a href='https://api.whatsapp.com/send/?phone=917047416015&text&app_absent=0' target="_blank" rel="noopener noreferrer" className="hero-social-link hero-social-wa" aria-label="WhatsApp">
-                                    <AiOutlineWhatsApp />
-                                </a>
-                                <a href='https://www.linkedin.com/in/shantanu-saha-5717b7148/' target="_blank" rel="noopener noreferrer" className="hero-social-link hero-social-li" aria-label="LinkedIn">
-                                    <AiFillLinkedin />
-                                </a>
-                                <a href='https://github.com/Sanuu05' target="_blank" rel="noopener noreferrer" className="hero-social-link hero-social-gh" aria-label="GitHub">
-                                    <AiFillGithub />
-                                </a>
-                                <a href='https://t.me/sanuu_mern' target="_blank" rel="noopener noreferrer" className="hero-social-link hero-social-tg" aria-label="Telegram">
-                                    <SiTelegram />
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* ── Right: VS Code Terminal Illustration ── */}
-                    <div className="home-right">
-                        <div className="hero-illustration leftitem">
-                            <HeroAnimation />
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-    )
+  return time;
 }
 
-export default Home
+function Home({ onOpenCommandPalette }) {
+  const istTime = useBengaluruTime();
+
+  return (
+    <section id="homee" className="hero-section">
+      <div className="hero-aurora" aria-hidden="true" />
+
+      <div className="hero-grid">
+        <motion.div variants={containerVariants} initial="hidden" animate="visible">
+          <motion.div variants={itemVariants} className="hero-status-pill">
+            <span className="status-dot" aria-hidden="true" />
+            <span>
+              Software Engineer @ <strong>Trellisys.Net</strong> · Bengaluru{' '}
+              {istTime ? `(${istTime})` : ''}
+            </span>
+          </motion.div>
+
+          <motion.span variants={itemVariants} className="hero-greeting">
+            shantanusaha.in · Bengaluru, India
+          </motion.span>
+
+          <motion.h1 variants={itemVariants} className="hero-heading">
+            {PROFILE.name}
+            <span className="hero-heading-role text-gradient">
+              Full-Stack &amp; React Native Developer
+            </span>
+          </motion.h1>
+
+          <motion.p variants={itemVariants} className="hero-bio">
+            Architecting <strong>Next.js &amp; NestJS</strong> SaaS platforms and shipping{' '}
+            <strong>React Native</strong> apps across iOS &amp; Android — from{' '}
+            <strong>Reliance Vantara</strong> wildlife workflows to App Store releases with{' '}
+            <strong>40% faster startup</strong>.
+          </motion.p>
+
+          <motion.div variants={itemVariants} className="hero-cta-group">
+            <MagneticAction>
+              <a href="#contactme" className="btn-primary-gradient">
+                <span>Let&apos;s Build Together</span>
+                <FiArrowRight />
+              </a>
+            </MagneticAction>
+            <a
+              href={PROFILE.resumePath}
+              download="Shantanu_Saha_Resume.pdf"
+              className="btn-secondary-glass"
+            >
+              <HiOutlineDownload />
+              <span>Resume</span>
+            </a>
+            <button
+              type="button"
+              className="btn-cmdk-ghost"
+              onClick={onOpenCommandPalette}
+              title="Open Quick Command Palette (Cmd+K)"
+            >
+              <FiCommand />
+              <span>K</span>
+            </button>
+          </motion.div>
+
+          <motion.div variants={itemVariants} className="hero-metrics">
+            {PROFILE.stats.map((stat) => (
+              <div key={stat.label} className="hero-metric-item">
+                <span className={`hero-metric-val ${stat.accent === 'orange' ? 'highlight-orange' : ''}`}>
+                  {typeof stat.num === 'number' ? (
+                    <AnimatedCounter target={stat.num} suffix={stat.suffix} />
+                  ) : (
+                    stat.text
+                  )}
+                </span>
+                <span className="hero-metric-label">{stat.label}</span>
+              </div>
+            ))}
+          </motion.div>
+
+          <motion.div variants={itemVariants} className="hero-social-row">
+            <span className="hero-social-label">CONNECT //</span>
+            <a
+              href={PROFILE.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-pill gh"
+              aria-label="GitHub"
+            >
+              <AiFillGithub />
+            </a>
+            <a
+              href={PROFILE.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-pill li"
+              aria-label="LinkedIn"
+            >
+              <AiFillLinkedin />
+            </a>
+            <a
+              href={PROFILE.socials.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-pill wa"
+              aria-label="WhatsApp"
+            >
+              <AiOutlineWhatsApp />
+            </a>
+            <a
+              href={PROFILE.socials.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-pill tg"
+              aria-label="Telegram"
+            >
+              <SiTelegram />
+            </a>
+          </motion.div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <TiltFrame maxTilt={4.5}>
+            <HeroAnimation />
+          </TiltFrame>
+        </motion.div>
+      </div>
+
+      {/* Smooth Infinite Tech Marquee */}
+      <div className="tech-marquee-wrap" aria-label="Core technologies">
+        <div className="tech-marquee-track">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+            <span key={`${item}-${idx}`} className="tech-marquee-pill">
+              <span className="tech-marquee-dot" aria-hidden="true" />
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default Home;
