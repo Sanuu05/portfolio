@@ -1,5 +1,6 @@
 import savvyImg from '../components/img/savvy.webp';
 import threejsImg from '../components/img/3d.webp';
+import vaultflowImg from '../components/img/vaultflow.jpg';
 
 export const PROFILE = {
   name: 'Shantanu Saha',
@@ -138,6 +139,30 @@ export const SERVICES = [
 ];
 
 export const PROJECTS = [
+  {
+    id: 'vaultflow',
+    title: 'VaultFlow — Multi-Tenant Inventory & Order SaaS',
+    subtitle: 'Full-Stack SaaS · Next.js + NestJS + Prisma',
+    category: 'Enterprise SaaS',
+    filterGroup: 'enterprise',
+    featured: true,
+    accent: 'cyan',
+    image: vaultflowImg,
+    liveUrl: 'https://vaultflow-client-alpha.vercel.app',
+    githubUrl: 'https://github.com/Sanuu05/vault-flow',
+    secondaryGithubUrl: 'https://github.com/Sanuu05/vaultflow-client',
+    metricBadge: 'Live SaaS · Multi-Tenant',
+    summary:
+      'Multi-tenant warehouse, inventory, and fulfillment SaaS platform built with Next.js 16, NestJS 11, Prisma ORM, and PostgreSQL — featuring organization-scoped RBAC, stock movement ledgers, suppliers, purchase orders, and full order lifecycles.',
+    role: 'Full-Stack Creator & Architect',
+    impact: [
+      'Architected a multi-tenant PostgreSQL schema in Prisma tracking organizations, warehouses, reserved inventory, stock movement audit trails, suppliers, and purchase orders.',
+      'Built a modular NestJS REST backend with Passport JWT authentication and role-based access control (OWNER, ADMIN, WAREHOUSE_STAFF) containerized with Docker.',
+      'Engineered a typed Next.js + TypeScript dashboard with React Hook Form + Zod validation covering inventory, orders (Pending → Shipped), products, warehouses, and team management.',
+    ],
+    highlights: ['Multi-Tenant RBAC', 'Stock Audit Ledger', 'Order Lifecycle', 'Dockerized NestJS + Prisma'],
+    skills: ['Next.js', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL', 'JWT / RBAC', 'Zod', 'Docker'],
+  },
   {
     id: 'vantara',
     title: 'Vantara Zoo Management App',

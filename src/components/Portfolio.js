@@ -224,7 +224,7 @@ function Portfolio({ selectedProject, onSelectProject }) {
         <motion.div layout className="bento-projects-grid">
           <AnimatePresence mode="popLayout">
             {visibleProjects.map((project, index) => {
-              const isFlagshipBento = filter === 'all' && index < 2;
+              const isFlagshipBento = filter === 'all' && index < 3;
               return (
                 <motion.div
                   key={project.id}
@@ -437,7 +437,7 @@ function Portfolio({ selectedProject, onSelectProject }) {
                 ))}
               </div>
 
-              {(selectedProject.liveUrl || selectedProject.githubUrl) && (
+              {(selectedProject.liveUrl || selectedProject.githubUrl || selectedProject.secondaryGithubUrl) && (
                 <div className="hero-cta-group" style={{ marginBottom: 0 }}>
                   {selectedProject.liveUrl && (
                     <a
@@ -458,7 +458,18 @@ function Portfolio({ selectedProject, onSelectProject }) {
                       className="btn-secondary-glass"
                     >
                       <BsGithub />
-                      <span>View Source</span>
+                      <span>{selectedProject.secondaryGithubUrl ? 'Backend Repo' : 'View Source'}</span>
+                    </a>
+                  )}
+                  {selectedProject.secondaryGithubUrl && (
+                    <a
+                      href={selectedProject.secondaryGithubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-secondary-glass"
+                    >
+                      <BsGithub />
+                      <span>Client Repo</span>
                     </a>
                   )}
                 </div>
