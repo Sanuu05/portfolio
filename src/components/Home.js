@@ -9,7 +9,7 @@ import { AnimatedCounter, TiltFrame, MagneticAction } from './MotionPrimitives';
 import { PROFILE } from '../data/portfolioData';
 
 const containerVariants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: { staggerChildren: 0.07, delayChildren: 0.04 },
@@ -17,7 +17,7 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 1, y: 18 },
   visible: {
     opacity: 1,
     y: 0,
@@ -186,7 +186,7 @@ function Home({ onOpenCommandPalette }) {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          initial={{ opacity: 1, y: 24, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         >

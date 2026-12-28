@@ -151,7 +151,8 @@ export const PROJECTS = [
     liveUrl: 'https://vaultflow-client-alpha.vercel.app',
     githubUrl: 'https://github.com/Sanuu05/vault-flow',
     secondaryGithubUrl: 'https://github.com/Sanuu05/vaultflow-client',
-    metricBadge: 'Live SaaS · Multi-Tenant',
+    metricBadge: 'Multi-Tenant SaaS · Demo on request',
+    demoNote: 'The live app is login-protected. Ask me for a guided demo — screenshots and the case study below show the dashboard.',
     summary:
       'Multi-tenant warehouse, inventory, and fulfillment SaaS platform built with Next.js 16, NestJS 11, Prisma ORM, and PostgreSQL — featuring organization-scoped RBAC, stock movement ledgers, suppliers, purchase orders, and full order lifecycles.',
     role: 'Full-Stack Creator & Architect',
@@ -250,14 +251,13 @@ export const PROJECTS = [
   {
     id: 'savvy-sutra',
     title: 'Savvy Sutra',
-    subtitle: 'Live E-Commerce Jewelry Platform',
+    subtitle: 'E-Commerce Jewelry Platform',
     category: 'Full-Stack Web',
     filterGroup: 'web',
     featured: false,
     accent: 'orange',
     image: savvyImg,
-    liveUrl: 'https://savvysutra.com',
-    metricBadge: 'Live in Production',
+    metricBadge: 'Full-Stack Build',
     summary:
       'Full-stack e-commerce jewelry storefront featuring authentication, Razorpay checkout, AWS Lambda/S3 media delivery, and an inventory admin dashboard.',
     role: 'Full-Stack Developer',
@@ -265,7 +265,7 @@ export const PROJECTS = [
       'Integrated Razorpay payment verification, order lifecycle tracking, and admin inventory controls.',
       'Combined Next.js + Redux with AWS S3 & Lambda for fast asset delivery and serverless functions.',
     ],
-    highlights: ['Live Production Site', 'Razorpay Payments', 'Admin Dashboard', 'AWS S3 & Lambda'],
+    highlights: ['Razorpay Payments', 'Admin Dashboard', 'AWS S3 & Lambda'],
     skills: ['Next.js', 'Material UI', 'Redux', 'Node.js', 'Express.js', 'MongoDB', 'AWS Lambda', 'Razorpay'],
   },
   {
@@ -363,5 +363,29 @@ export const SKILL_GROUPS = [
       { name: 'Postman', level: 'API QA', iconKey: 'postman' },
       { name: 'Netlify', level: 'Deploy', iconKey: 'netlify' },
     ],
+  },
+];
+
+export const OFFERS = [
+  {
+    id: 'warehouse-dashboard',
+    title: 'Warehouse / Inventory Dashboard MVP',
+    description:
+      'Stock visibility, dispatch tracking, client-wise reports and role-based logins for warehouse and logistics teams — built like VaultFlow.',
+    startingAt: 'Projects from \u20B950,000',
+  },
+  {
+    id: 'saas-portal',
+    title: 'Multi-Tenant SaaS / Client Portal',
+    description:
+      'Admin dashboard, user roles, reports and secure authentication for your customers and team, with Next.js, NestJS and PostgreSQL.',
+    startingAt: 'Projects from \u20B950,000',
+  },
+  {
+    id: 'react-native-app',
+    title: 'React Native Companion App',
+    description:
+      'iOS & Android app connected to your dashboard or portal, shipped to the App Store and Google Play Store.',
+    startingAt: 'Scoped with your project',
   },
 ];

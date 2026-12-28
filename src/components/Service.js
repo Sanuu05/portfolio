@@ -4,7 +4,7 @@ import { TiCode } from 'react-icons/ti';
 import { MdDevices, MdShoppingCart } from 'react-icons/md';
 import { BsLightningChargeFill } from 'react-icons/bs';
 import SpotlightCard from './SpotlightCard';
-import { SERVICES } from '../data/portfolioData';
+import { SERVICES, OFFERS } from '../data/portfolioData';
 
 const ICON_MAP = {
   saas: <TiCode />,
@@ -19,7 +19,7 @@ function Service() {
       <div className="section-inner">
         <motion.div
           className="section-header-editorial"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5 }}
@@ -39,7 +39,7 @@ function Service() {
           {SERVICES.map((service, index) => (
             <motion.div
               key={service.id}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 1, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: index * 0.08 }}
@@ -63,6 +63,22 @@ function Service() {
               </SpotlightCard>
             </motion.div>
           ))}
+        </div>
+
+        <div className="offers-strip">
+          <h3 className="offers-heading">Work With Me</h3>
+          <div className="offers-grid">
+            {OFFERS.map((offer) => (
+              <div key={offer.id} className="offer-card">
+                <h4>{offer.title}</h4>
+                <p>{offer.description}</p>
+                <span className="offer-price">{offer.startingAt}</span>
+              </div>
+            ))}
+          </div>
+          <p className="offers-note">
+            Final quote after a short scoping call. <a href="#contactme">Tell me about your project</a>
+          </p>
         </div>
       </div>
     </section>

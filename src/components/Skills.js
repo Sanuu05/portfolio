@@ -83,7 +83,7 @@ function Skills() {
       <div className="section-inner">
         <motion.div
           className="section-header-editorial"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5 }}
@@ -127,7 +127,7 @@ function Skills() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 1, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22 }}
@@ -148,7 +148,7 @@ function Skills() {
                     return (
                       <motion.div
                         key={skill.name}
-                        initial={{ opacity: 0, y: 10 }}
+                        initial={{ opacity: 1, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.22, delay: Math.min(idx * 0.02, 0.2) }}
                       >

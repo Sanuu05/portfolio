@@ -363,7 +363,7 @@ function HeroAnimation() {
               <motion.div
                 key={`preview-${currentTab.id}`}
                 style={{ flex: 1, display: 'flex' }}
-                initial={{ opacity: 0, y: 6 }}
+                initial={{ opacity: 1, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2 }}
@@ -383,7 +383,7 @@ function HeroAnimation() {
                 <motion.div
                   key={currentTab.id}
                   className="ide-code"
-                  initial={{ opacity: 0, y: 6 }}
+                  initial={{ opacity: 1, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.2 }}
@@ -392,7 +392,7 @@ function HeroAnimation() {
                     <motion.div
                       key={`${currentTab.id}-${i}`}
                       className="ide-line"
-                      initial={{ opacity: 0, x: -6 }}
+                      initial={{ opacity: 1, x: -6 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.16, delay: i * 0.022 }}
                     >

@@ -4,7 +4,7 @@ import { motion, useInView, useMotionValue, useSpring, useTransform } from 'fram
 export function AnimatedCounter({ target, suffix = '', prefix = '', duration = 1100 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
-  const [val, setVal] = useState(0);
+  const [val, setVal] = useState(target); // visible by default; animation only enhances
 
   useEffect(() => {
     if (!inView) return;
