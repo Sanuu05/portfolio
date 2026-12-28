@@ -80,7 +80,7 @@ function Contact() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="section-index">05 // GET IN TOUCH</span>
+            <span className="section-index">06 // GET IN TOUCH</span>
             <h2 className="section-title" style={{ textAlign: 'left', marginBottom: 16 }}>
               Let&apos;s Build Something <span className="text-gradient">Outstanding</span>
             </h2>

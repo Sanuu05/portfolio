@@ -7,6 +7,7 @@ import Service from './components/Service';
 import About from './components/About';
 import Portfolio from './components/Portfolio';
 import Skills from './components/Skills';
+import WorkWithMe from './components/WorkWithMe';
 import Contact from './components/Contact';
 import ScrollToTop from './components/ScrollToTop';
 import CommandPalette from './components/CommandPalette';
@@ -75,6 +76,7 @@ function App() {
             onSelectProject={setSelectedProject}
           />
           <Skills />
+          <WorkWithMe />
           <Contact />
         </main>
         <ScrollToTop />
