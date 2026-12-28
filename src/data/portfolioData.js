@@ -13,7 +13,7 @@ export const PROFILE = {
   resumePath: '/Shantanu_Saha_Resume.pdf',
   socials: {
     whatsapp: 'https://api.whatsapp.com/send/?phone=917047416015&text&app_absent=0',
-    linkedin: 'https://www.linkedin.com/in/shantanu-saha-5717b7148/',
+    linkedin: 'https://www.linkedin.com/in/shantanu-saha-developer/',
     github: 'https://github.com/Sanuu05',
     telegram: 'https://t.me/sanuu_mern',
   },
@@ -368,24 +368,50 @@ export const SKILL_GROUPS = [
 
 export const OFFERS = [
   {
-    id: 'warehouse-dashboard',
-    title: 'Warehouse / Inventory Dashboard MVP',
-    description:
-      'Stock visibility, dispatch tracking, client-wise reports and role-based logins for warehouse and logistics teams — built like VaultFlow.',
-    startingAt: 'Projects from \u20B950,000',
-  },
-  {
     id: 'saas-portal',
-    title: 'Multi-Tenant SaaS / Client Portal',
+    title: 'SaaS Platform / Client Portal',
     description:
-      'Admin dashboard, user roles, reports and secure authentication for your customers and team, with Next.js, NestJS and PostgreSQL.',
+      'Multi-tenant dashboards, admin panels, user roles, reports and secure authentication for your customers and team — Next.js, NestJS and PostgreSQL.',
     startingAt: 'Projects from \u20B950,000',
   },
   {
     id: 'react-native-app',
-    title: 'React Native Companion App',
+    title: 'React Native Mobile App',
     description:
-      'iOS & Android app connected to your dashboard or portal, shipped to the App Store and Google Play Store.',
+      'iOS & Android apps for your product, store, service or operations team — connected to your APIs and shipped to both app stores.',
     startingAt: 'Scoped with your project',
+  },
+  {
+    id: 'warehouse-dashboard',
+    title: 'Warehouse / Inventory Dashboard',
+    description:
+      'A speciality area: stock visibility, dispatch tracking, client-wise reports and role-based logins for warehouse and logistics teams — built like VaultFlow.',
+    startingAt: 'Projects from \u20B950,000',
+  },
+];
+
+export const PROCESS_STEPS = [
+  { id: 'discover', num: '01', title: 'Discover', description: 'A short call to understand your users, workflow and must-have features — then a clear scope and quote.' },
+  { id: 'build', num: '02', title: 'Build', description: 'Weekly progress you can click through, not just status updates. Clean, typed, production-ready code.' },
+  { id: 'launch', num: '03', title: 'Launch', description: 'Deployment, app-store submission and handover with documentation your team can actually use.' },
+  { id: 'support', num: '04', title: 'Support', description: 'Fixes, small improvements and new features after launch, so the product keeps moving.' },
+];
+
+export const FAQS = [
+  {
+    q: 'What kind of projects do you take?',
+    a: 'SaaS platforms, dashboards, client portals, mobile apps and e-commerce builds. Warehouse and inventory systems are a speciality, not the only thing I build.',
+  },
+  {
+    q: 'How much does a project cost?',
+    a: 'Projects start from \u20B950,000. The final quote depends on scope and is fixed after a short scoping call — no surprise charges later.',
+  },
+  {
+    q: 'Can you work with our existing system?',
+    a: 'Yes. I can build on your current APIs, database or design, or take a product from idea to launch end to end.',
+  },
+  {
+    q: 'How fast will you reply?',
+    a: 'I usually reply within one business day. Tell me what you are building and your timeline, and I will tell you honestly if I am the right fit.',
   },
 ];
