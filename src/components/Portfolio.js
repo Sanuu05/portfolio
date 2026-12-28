@@ -179,7 +179,7 @@ function Portfolio({ selectedProject, onSelectProject }) {
       <div className="section-inner">
         <motion.div
           className="section-header-editorial"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5 }}
@@ -229,7 +229,7 @@ function Portfolio({ selectedProject, onSelectProject }) {
                 <motion.div
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, scale: 0.97, y: 16 }}
+                  initial={{ opacity: 1, scale: 0.97, y: 16 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.3 }}
@@ -320,7 +320,7 @@ function Portfolio({ selectedProject, onSelectProject }) {
 
         <motion.div
           className="other-builds-strip"
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 1, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.45 }}
@@ -437,6 +437,12 @@ function Portfolio({ selectedProject, onSelectProject }) {
                 ))}
               </div>
 
+              {selectedProject.demoNote && (
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', marginBottom: 20 }}>
+                  {selectedProject.demoNote}
+                </p>
+              )}
+
               {(selectedProject.liveUrl || selectedProject.githubUrl || selectedProject.secondaryGithubUrl) && (
                 <div className="hero-cta-group" style={{ marginBottom: 0 }}>
                   {selectedProject.liveUrl && (
@@ -446,7 +452,7 @@ function Portfolio({ selectedProject, onSelectProject }) {
                       rel="noopener noreferrer"
                       className="btn-primary-gradient"
                     >
-                      <span>Visit Live Site</span>
+                      <span>{selectedProject.demoNote ? 'Open App (Login)' : 'Visit Live Site'}</span>
                       <BsFillArrowUpRightCircleFill />
                     </a>
                   )}

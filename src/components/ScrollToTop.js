@@ -30,7 +30,7 @@ function ScrollToTop() {
           className="scroll-top-btn"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Scroll to top"
-          initial={{ opacity: 0, scale: 0.75, y: 16 }}
+          initial={{ opacity: 1, scale: 0.75, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.75, y: 16 }}
           transition={{ duration: 0.2 }}

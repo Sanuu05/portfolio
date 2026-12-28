@@ -26,6 +26,20 @@ function App() {
   }, [accentTheme]);
 
   useEffect(() => {
+    // Direct anchor loads (/#portfolio, /#contact) must land on visible content
+    // after React renders, not on the pre-render scroll position.
+    const aliases = { '#contact': 'contactme', '#services': 'service', '#home': 'homee', '#skills': 'Skill' };
+    const hash = window.location.hash;
+    const targetId = aliases[hash] || hash.replace('#', '');
+    if (targetId) {
+      const timer = setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }, 60);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();

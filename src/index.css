@@ -3157,3 +3157,26 @@ textarea.field-control {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Visibility safety: content must never stay hidden behind animation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .tech-marquee-track { animation: none !important; }
+}
+
+/* Offers */
+.offers-strip { margin-top: 56px; }
+.offers-heading { font-size: 1.5rem; margin-bottom: 20px; }
+.offers-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.offer-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 24px; }
+.offer-card h4 { margin-bottom: 10px; font-size: 1.05rem; }
+.offer-card p { color: var(--text-muted); font-size: 0.93rem; line-height: 1.65; margin-bottom: 14px; }
+.offer-price { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent-cyan); }
+.offers-note { margin-top: 18px; color: var(--text-muted); font-size: 0.94rem; }
+.offers-note a { color: var(--accent-cyan); font-weight: 600; }
+@media (max-width: 768px) { .offers-grid { grid-template-columns: 1fr; } }
