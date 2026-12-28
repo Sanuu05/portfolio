@@ -3210,3 +3210,88 @@ textarea.field-control {
 @media (max-width: 900px) { .process-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 @media (max-width: 768px) { .faq-list, .process-grid { grid-template-columns: 1fr; } .hero-focus-row { margin-top: -6px; } }
 @media (prefers-reduced-motion: reduce) { .process-card::before { transition: none; } .hero-focus-chip:hover, .process-card:hover { transform: none; } }
+
+/* Third polish batch: opaque header, tighter Projects gap, honest stats */
+/* Header must fully mask section headings scrolling underneath it. */
+.site-header {
+  background: rgba(9, 14, 26, 0.92);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.site-header.scrolled {
+  background: rgba(9, 14, 26, 0.97);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom-color: var(--border-subtle);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+/* Previous section already provides bottom padding; don't stack a second
+   full section gap above Featured Projects. */
+#portfolio.section-block { padding-top: 56px; }
+@media (max-width: 768px) {
+  #portfolio.section-block { padding-top: 40px; }
+}
+/* Stat values are always the real number; settle in without hiding. */
+.animated-counter {
+  display: inline-block;
+  animation: counter-settle 0.7s ease-out both;
+}
+@keyframes counter-settle {
+  from { transform: translateY(6px); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animated-counter { animation: none; }
+}
+
+/* Premium animation layer: one easing language everywhere.
+   Motion only moves/scales/glows — content is never hidden by it. */
+:root { --ease-premium: cubic-bezier(0.22, 1, 0.36, 1); }
+html { scroll-behavior: smooth; }
+.service-card-modern, .project-card-modern, .skill-card-modern,
+.offer-card, .process-card, .faq-item, .hero-metric-item {
+  transition: transform 0.5s var(--ease-premium), border-color 0.4s ease,
+    box-shadow 0.5s var(--ease-premium), background-color 0.4s ease;
+}
+.project-card-modern:hover { transform: translateY(-8px); }
+.project-thumb img { transition: transform 0.9s var(--ease-premium); }
+.project-card-modern:hover .project-thumb img { transform: scale(1.05); }
+.service-icon-box, .skill-icon-wrap {
+  transition: transform 0.5s var(--ease-premium), box-shadow 0.5s var(--ease-premium);
+}
+.service-card-modern:hover .service-icon-box,
+.skill-card-modern:hover .skill-icon-wrap { transform: translateY(-3px) scale(1.06); }
+.hero-metric-item:hover { transform: translateY(-3px); }
+.btn-primary-gradient, .btn-secondary-glass, .nav-resume-btn, .tab-pill-btn {
+  transition: transform 0.35s var(--ease-premium), box-shadow 0.4s var(--ease-premium),
+    background-position 0.6s var(--ease-premium), border-color 0.3s ease, color 0.3s ease;
+}
+.btn-primary-gradient:active, .btn-secondary-glass:active { transform: translateY(0) scale(0.98); }
+.text-gradient {
+  background-size: 200% 100%;
+  animation: gradient-drift 7s ease-in-out infinite alternate;
+}
+@keyframes gradient-drift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+.tech-marquee-track { animation-duration: 42s; will-change: transform; }
+.tech-marquee-pill { transition: border-color 0.3s ease, color 0.3s ease, transform 0.35s var(--ease-premium); }
+.tech-marquee-pill:hover { border-color: var(--border-accent); color: var(--accent-cyan); transform: translateY(-2px); }
+.hero-focus-chip { transition: transform 0.35s var(--ease-premium), border-color 0.3s ease, color 0.3s ease; }
+.section-index { transition: letter-spacing 0.5s var(--ease-premium); }
+.section-header-editorial:hover .section-index { letter-spacing: 0.22em; }
+@media (hover: none) {
+  .project-card-modern:hover, .hero-metric-item:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .text-gradient, .tech-marquee-track, .animated-counter { animation: none !important; }
+  .service-card-modern, .project-card-modern, .skill-card-modern, .offer-card,
+  .process-card, .faq-item, .hero-metric-item, .project-thumb img,
+  .btn-primary-gradient, .btn-secondary-glass { transition: none !important; }
+  .project-card-modern:hover, .hero-metric-item:hover,
+  .service-card-modern:hover .service-icon-box,
+  .skill-card-modern:hover .skill-icon-wrap { transform: none; }
+}
