@@ -1,32 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
-export function AnimatedCounter({ target, suffix = '', prefix = '', duration = 1100 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
-  const [val, setVal] = useState(target); // visible by default; animation only enhances
-
-  useEffect(() => {
-    if (!inView) return;
-    let start = null;
-    let raf;
-    const step = (ts) => {
-      if (!start) start = ts;
-      const progress = Math.min(1, (ts - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setVal(Math.round(eased * target));
-      if (progress < 1) {
-        raf = requestAnimationFrame(step);
-      }
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, target, duration]);
-
+export function AnimatedCounter({ target, suffix = '', prefix = '' }) {
+  // Always render the real value. Counting up from 0 briefly read as
+  // "0+ / 0%" on load, which undersells the stat; a gentle settle
+  // animation (CSS) gives motion without ever showing a wrong number.
   return (
-    <span ref={ref}>
+    <span className="animated-counter">
       {prefix}
-      {val}
+      {target}
       {suffix}
     </span>
   );
