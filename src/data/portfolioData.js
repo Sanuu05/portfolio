@@ -249,6 +249,28 @@ export const PROJECTS = [
     skills: ['Next.js', 'React Query', 'TypeScript', 'Tailwind CSS', 'REST APIs'],
   },
   {
+    id: 'auth-rbac-starter',
+    title: 'Auth + RBAC Starter',
+    subtitle: 'Backend API · Express + TypeScript',
+    category: 'Backend & APIs',
+    filterGroup: 'enterprise',
+    featured: false,
+    accent: 'cyan',
+    mockupType: 'auth',
+    githubUrl: 'https://github.com/Sanuu05/auth-rbac-starter',
+    metricBadge: 'JWT Rotation · RBAC',
+    summary:
+      'Production-style authentication and role-based access control for Node.js APIs — short-lived JWT access tokens, refresh-token rotation with reuse detection, and admin / manager / user guards, built the way a SaaS auth layer should be.',
+    role: 'Creator & Backend Engineer',
+    impact: [
+      'Implemented JWT access tokens (15 min) with refresh-token rotation — refresh tokens stored only as SHA-256 hashes, and reuse of a rotated token revokes all sessions.',
+      'Separated authentication from authorization with requireAuth (401) and requireRole (403) middleware for admin, manager, and user roles, with correct status codes throughout (400 / 401 / 403 / 404 / 409).',
+      'Hardened the API with bcrypt password hashing, Zod validation on every input, rate limiting on auth endpoints, and Helmet headers — backed by a PostgreSQL schema.sql behind a swappable store interface.',
+    ],
+    highlights: ['Refresh-Token Rotation', 'Admin / Manager / User RBAC', '401 vs 403 Done Right', 'Rate Limiting + Zod'],
+    skills: ['Node.js', 'Express.js', 'TypeScript', 'JWT', 'RBAC', 'Zod', 'PostgreSQL', 'bcrypt'],
+  },
+  {
     id: 'savvy-sutra',
     title: 'Savvy Sutra',
     subtitle: 'E-Commerce Jewelry Platform',
