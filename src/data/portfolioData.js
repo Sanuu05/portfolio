@@ -257,6 +257,7 @@ export const PROJECTS = [
     featured: false,
     accent: 'cyan',
     mockupType: 'auth',
+    liveUrl: 'https://auth-rbac-starter.onrender.com',
     githubUrl: 'https://github.com/Sanuu05/auth-rbac-starter',
     metricBadge: 'JWT Rotation · RBAC',
     summary:
