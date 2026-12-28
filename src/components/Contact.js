@@ -87,6 +87,10 @@ function Contact() {
             <p style={{ color: 'var(--text-muted)', fontSize: '1.02rem', lineHeight: 1.75 }}>
               Open to impactful Full-Stack &amp; React Native engineering roles, SaaS architecture work, and technical collaborations.
             </p>
+            <p className="contact-availability">
+              <span className="status-dot" aria-hidden="true" />
+              Available for select projects · usually replies within one business day
+            </p>
 
             <div className="contact-direct-cards">
               <div className="contact-info-chip">

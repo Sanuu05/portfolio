@@ -4,7 +4,7 @@ import { TiCode } from 'react-icons/ti';
 import { MdDevices, MdShoppingCart } from 'react-icons/md';
 import { BsLightningChargeFill } from 'react-icons/bs';
 import SpotlightCard from './SpotlightCard';
-import { SERVICES, OFFERS } from '../data/portfolioData';
+import { SERVICES, OFFERS, PROCESS_STEPS, FAQS } from '../data/portfolioData';
 
 const ICON_MAP = {
   saas: <TiCode />,
@@ -67,18 +67,63 @@ function Service() {
 
         <div className="offers-strip">
           <h3 className="offers-heading">Work With Me</h3>
+          <p className="offers-intro">
+            One developer, end to end — web, mobile and the APIs behind them. Pick a starting
+            point, or bring your own idea.
+          </p>
           <div className="offers-grid">
-            {OFFERS.map((offer) => (
-              <div key={offer.id} className="offer-card">
+            {OFFERS.map((offer, index) => (
+              <motion.div
+                key={offer.id}
+                className="offer-card"
+                initial={{ opacity: 1, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+                whileHover={{ y: -5 }}
+              >
                 <h4>{offer.title}</h4>
                 <p>{offer.description}</p>
                 <span className="offer-price">{offer.startingAt}</span>
-              </div>
+              </motion.div>
             ))}
           </div>
           <p className="offers-note">
-            Final quote after a short scoping call. <a href="#contactme">Tell me about your project</a>
+            Final quote after a short scoping call. Usually replies within one business day.{' '}
+            <a href="#contactme">Tell me about your project</a>
           </p>
+        </div>
+
+        <div className="process-strip">
+          <h3 className="offers-heading">How We&apos;ll Work Together</h3>
+          <div className="process-grid">
+            {PROCESS_STEPS.map((step, index) => (
+              <motion.div
+                key={step.id}
+                className="process-card"
+                initial={{ opacity: 1, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.45, delay: index * 0.09 }}
+              >
+                <span className="process-num">{step.num}</span>
+                <h4>{step.title}</h4>
+                <p>{step.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        <div className="faq-strip">
+          <h3 className="offers-heading">Common Questions</h3>
+          <div className="faq-list">
+            {FAQS.map((faq) => (
+              <details key={faq.q} className="faq-item">
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -97,11 +97,17 @@ function Home({ onOpenCommandPalette }) {
           </motion.h1>
 
           <motion.p variants={itemVariants} className="hero-bio">
-            Architecting <strong>Next.js &amp; NestJS</strong> SaaS platforms and shipping{' '}
-            <strong>React Native</strong> apps across iOS &amp; Android — from{' '}
-            <strong>Reliance Vantara</strong> wildlife workflows to App Store releases with{' '}
-            <strong>40% faster startup</strong>.
+            I build <strong>SaaS platforms, dashboards and mobile apps</strong> — with deep
+            experience in <strong>warehouse &amp; inventory systems</strong>. From{' '}
+            <strong>Reliance Vantara</strong> workflows to App Store releases with{' '}
+            <strong>40% faster startup</strong>, using Next.js, NestJS and React Native.
           </motion.p>
+
+          <motion.div variants={itemVariants} className="hero-focus-row" aria-label="Areas of work">
+            {['SaaS Platforms', 'Mobile Apps', 'E-commerce', 'Warehouse Systems'].map((area) => (
+              <span key={area} className="hero-focus-chip">{area}</span>
+            ))}
+          </motion.div>
 
           <motion.div variants={itemVariants} className="hero-cta-group">
             <MagneticAction>
