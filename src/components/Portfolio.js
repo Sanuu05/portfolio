@@ -115,6 +115,38 @@ function ProjectMockup({ type }) {
     );
   }
 
+  if (type === 'auth') {
+    return (
+      <div
+        className="mockup-canvas"
+        style={{
+          background: 'radial-gradient(circle at 20% 15%, rgba(14,251,216,0.18), transparent 60%), #0c1628',
+        }}
+      >
+        <svg viewBox="0 0 320 175" width="100%" height="100%" fill="none" aria-hidden="true">
+          <rect x="18" y="16" width="284" height="144" rx="10" fill="#131f37" stroke="rgba(14,251,216,0.28)" />
+          <rect x="18" y="16" width="284" height="24" rx="10" fill="#0f172a" />
+          <circle cx="34" cy="28" r="4" fill="#ff5f57" />
+          <circle cx="46" cy="28" r="4" fill="#febc2e" />
+          <circle cx="58" cy="28" r="4" fill="#28c840" />
+          <text x="74" y="32" fontSize="8.5" fill="#0EFBD8" fontFamily="JetBrains Mono, monospace">AUTH + RBAC · Express + TypeScript</text>
+          <text x="32" y="62" fontSize="8.5" fill="#94a3b8" fontFamily="JetBrains Mono, monospace">POST /api/auth/login</text>
+          <text x="238" y="62" fontSize="8.5" fill="#0EFBD8" fontFamily="JetBrains Mono, monospace">200 OK</text>
+          <text x="32" y="82" fontSize="8.5" fill="#94a3b8" fontFamily="JetBrains Mono, monospace">POST /api/auth/refresh · rotate</text>
+          <text x="238" y="82" fontSize="8.5" fill="#0EFBD8" fontFamily="JetBrains Mono, monospace">200 OK</text>
+          <text x="32" y="102" fontSize="8.5" fill="#94a3b8" fontFamily="JetBrains Mono, monospace">GET /api/users · role=user</text>
+          <text x="238" y="102" fontSize="8.5" fill="#ff8a5b" fontFamily="JetBrains Mono, monospace">403</text>
+          <rect x="32" y="118" width="76" height="24" rx="6" fill="rgba(243,102,55,0.22)" stroke="rgba(243,102,55,0.35)" />
+          <text x="52" y="134" fontSize="8.5" fill="#ff8a5b" fontFamily="JetBrains Mono, monospace">admin</text>
+          <rect x="116" y="118" width="84" height="24" rx="6" fill="rgba(14,251,216,0.1)" stroke="rgba(14,251,216,0.3)" />
+          <text x="132" y="134" fontSize="8.5" fill="#0EFBD8" fontFamily="JetBrains Mono, monospace">manager</text>
+          <rect x="208" y="118" width="76" height="24" rx="6" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" />
+          <text x="232" y="134" fontSize="8.5" fill="#cbd5e1" fontFamily="JetBrains Mono, monospace">user</text>
+        </svg>
+      </div>
+    );
+  }
+
   return (
     <div
       className="mockup-canvas"
