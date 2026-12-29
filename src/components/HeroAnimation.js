@@ -58,11 +58,11 @@ const CODE_TABS = [
     ],
   },
   {
-    id: 'clubmilli',
+    id: 'vaultflow',
     filename: 'orders.api.ts',
     lang: 'Node · MongoDB',
     lines: [
-      [['cmt', '// Club Milli — Laundry Order Tracking API']],
+      [['cmt', '// VaultFlow — Order & Dispatch Tracking API']],
       [['kw', 'import'], ['punc', ' { '], ['typ', 'Router'], ['punc', ' } '], ['kw', 'from'], ['str', " 'express'"], ['punc', ';']],
       [['kw', 'import'], ['punc', ' { '], ['typ', 'OrderModel'], ['punc', ' } '], ['kw', 'from'], ['str', " '../models/order'"], ['punc', ';']],
       [],
@@ -70,7 +70,7 @@ const CODE_TABS = [
       [],
       [['prop', 'orderRouter'], ['punc', '.'], ['fn', 'get'], ['punc', '('], ['str', "'/:id/track'"], ['punc', ', '], ['kw', 'async'], ['punc', ' ('], ['prop', 'req'], ['punc', ', '], ['prop', 'res'], ['punc', ') => {']],
       [['punc', '  '], ['kw', 'const'], ['punc', ' '], ['prop', 'order'], ['punc', ' = '], ['kw', 'await'], ['punc', ' '], ['typ', 'OrderModel'], ['punc', '.'], ['fn', 'findById'], ['punc', '('], ['prop', 'req'], ['punc', '.'], ['prop', 'params'], ['punc', '.'], ['prop', 'id'], ['punc', ')']],
-      [['punc', '    .'], ['fn', 'select'], ['punc', '('], ['str', "'status pickupSlot driverEta items'"], ['punc', ')']],
+      [['punc', '    .'], ['fn', 'select'], ['punc', '('], ['str', "'status dispatchSlot eta items'"], ['punc', ')']],
       [['punc', '    .'], ['fn', 'lean'], ['punc', '();']],
       [],
       [['punc', '  '], ['kw', 'if'], ['punc', ' (!'], ['prop', 'order'], ['punc', ') '], ['kw', 'return'], ['punc', ' '], ['prop', 'res'], ['punc', '.'], ['fn', 'status'], ['punc', '(404).'], ['fn', 'json'], ['punc', '({ '], ['prop', 'ok'], ['punc', ': '], ['kw', 'false'], ['punc', ' });']],
@@ -92,7 +92,7 @@ const SAAS_RANGES = {
   '90D': { path: 'M8 84 L58 74 L108 66 L158 44 L208 42 L258 24 L308 10', throughput: '218k req/m', p95: '36ms' },
 };
 
-const MILLI_STEPS = ['Scheduled', 'Picked Up', 'In Wash', 'Delivered'];
+const ORDER_STEPS = ['Placed', 'Packed', 'Dispatched', 'Delivered'];
 
 function LivePreviewPane({ tabId }) {
   const [careFilter, setCareFilter] = useState('all');
@@ -208,14 +208,14 @@ function LivePreviewPane({ tabId }) {
     <div className="ide-preview-pane">
       <div className="ide-preview-top">
         <div>
-          <span className="ide-preview-kicker">REACT NATIVE · NODE + MONGODB</span>
-          <div className="ide-preview-title">Club Milli Order #CM-409</div>
+          <span className="ide-preview-kicker">NEXT.JS · NODE + MONGODB</span>
+          <div className="ide-preview-title">VaultFlow Order #VF-409</div>
         </div>
         <span className="ide-sync-pill ok">Tap any stage</span>
       </div>
 
       <div className="ide-stepper">
-        {MILLI_STEPS.map((label, idx) => {
+        {ORDER_STEPS.map((label, idx) => {
           const done = idx <= orderStep;
           return (
             <button
@@ -234,7 +234,7 @@ function LivePreviewPane({ tabId }) {
       <div className="ide-preview-row" style={{ marginTop: 14 }}>
         <div>
           <div className="ide-row-id">CURRENT STATUS</div>
-          <div className="ide-row-title">{MILLI_STEPS[orderStep]} · Express Slot</div>
+          <div className="ide-row-title">{ORDER_STEPS[orderStep]} · Dispatch Slot</div>
         </div>
         <span className="ide-row-badge clinical">
           {orderStep === 3 ? 'Completed' : 'Live'}
