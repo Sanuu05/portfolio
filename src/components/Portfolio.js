@@ -147,6 +147,38 @@ function ProjectMockup({ type }) {
     );
   }
 
+  if (type === 'queue') {
+    return (
+      <div
+        className="mockup-canvas"
+        style={{
+          background: 'radial-gradient(circle at 80% 15%, rgba(243,102,55,0.2), transparent 60%), #0c1628',
+        }}
+      >
+        <svg viewBox="0 0 320 175" width="100%" height="100%" fill="none" aria-hidden="true">
+          <rect x="18" y="16" width="284" height="144" rx="10" fill="#131f37" stroke="rgba(243,102,55,0.3)" />
+          <rect x="18" y="16" width="284" height="24" rx="10" fill="#0f172a" />
+          <circle cx="34" cy="28" r="4" fill="#ff5f57" />
+          <circle cx="46" cy="28" r="4" fill="#febc2e" />
+          <circle cx="58" cy="28" r="4" fill="#28c840" />
+          <text x="74" y="32" fontSize="8.5" fill="#ff8a5b" fontFamily="JetBrains Mono, monospace">ORDER QUEUE · BullMQ + Redis</text>
+          <text x="32" y="62" fontSize="8.5" fill="#94a3b8" fontFamily="JetBrains Mono, monospace">POST /api/orders</text>
+          <text x="238" y="62" fontSize="8.5" fill="#0EFBD8" fontFamily="JetBrains Mono, monospace">202</text>
+          <text x="32" y="82" fontSize="8.5" fill="#94a3b8" fontFamily="JetBrains Mono, monospace">worker · retry backoff</text>
+          <text x="238" y="82" fontSize="8.5" fill="#0EFBD8" fontFamily="JetBrains Mono, monospace">done</text>
+          <text x="32" y="102" fontSize="8.5" fill="#94a3b8" fontFamily="JetBrains Mono, monospace">GET /api/dlq</text>
+          <text x="238" y="102" fontSize="8.5" fill="#ff8a5b" fontFamily="JetBrains Mono, monospace">DLQ</text>
+          <rect x="32" y="118" width="76" height="24" rx="6" fill="rgba(243,102,55,0.22)" stroke="rgba(243,102,55,0.35)" />
+          <text x="56" y="134" fontSize="8.5" fill="#ff8a5b" fontFamily="JetBrains Mono, monospace">api</text>
+          <rect x="116" y="118" width="84" height="24" rx="6" fill="rgba(14,251,216,0.1)" stroke="rgba(14,251,216,0.3)" />
+          <text x="140" y="134" fontSize="8.5" fill="#0EFBD8" fontFamily="JetBrains Mono, monospace">queue</text>
+          <rect x="208" y="118" width="76" height="24" rx="6" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" />
+          <text x="224" y="134" fontSize="8.5" fill="#cbd5e1" fontFamily="JetBrains Mono, monospace">workers</text>
+        </svg>
+      </div>
+    );
+  }
+
   return (
     <div
       className="mockup-canvas"

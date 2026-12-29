@@ -272,6 +272,28 @@ export const PROJECTS = [
     skills: ['Node.js', 'Express.js', 'TypeScript', 'JWT', 'RBAC', 'Zod', 'PostgreSQL', 'bcrypt'],
   },
   {
+    id: 'order-queue-service',
+    title: 'Order Queue Service',
+    subtitle: 'Microservices · Node.js + TypeScript',
+    category: 'Backend & APIs',
+    filterGroup: 'enterprise',
+    featured: false,
+    accent: 'orange',
+    mockupType: 'queue',
+    githubUrl: 'https://github.com/Sanuu05/order-queue-service',
+    metricBadge: 'BullMQ · Redis · DLQ',
+    summary:
+      'Microservice-style order processing: an API service accepts orders instantly with 202 while worker services process them asynchronously from a Redis queue — with retries, exponential backoff, a dead-letter queue, and idempotency keys.',
+    role: 'Creator & Backend Engineer',
+    impact: [
+      'Split order intake from processing — the API validates, checks the idempotency key, enqueues, and returns 202 immediately; workers pull jobs with configurable concurrency and scale by adding replicas.',
+      'Built reliability patterns end to end: retry with exponential backoff (max 3 attempts), dead-letter queue for exhausted jobs, and duplicate Idempotency-Key requests returning the existing order with no second job.',
+      'Ran the same queue interface on BullMQ + Redis in production mode (Docker Compose: Redis + API + 2 workers) and an in-memory driver for tests and the free demo, with /health, /metrics, and per-order status + event history.',
+    ],
+    highlights: ['Async 202 Processing', 'Retry + Dead-Letter Queue', 'Idempotency Keys', 'API + Worker Split'],
+    skills: ['Node.js', 'TypeScript', 'BullMQ', 'Redis', 'Express.js', 'Docker', 'Microservices'],
+  },
+  {
     id: 'savvy-sutra',
     title: 'Savvy Sutra',
     subtitle: 'E-Commerce Jewelry Platform',
