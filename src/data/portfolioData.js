@@ -1,5 +1,4 @@
 import savvyImg from '../components/img/savvy.webp';
-import threejsImg from '../components/img/3d.webp';
 import vaultflowImg from '../components/img/vaultflow.jpg';
 
 export const PROFILE = {
@@ -207,48 +206,6 @@ export const PROJECTS = [
     skills: ['Next.js', 'TypeScript', 'NestJS', 'GraphQL', 'Prisma', 'PostgreSQL', 'Redis'],
   },
   {
-    id: 'club-milli',
-    title: 'Club Milli App',
-    subtitle: 'On-Demand Laundry & Tracking',
-    category: 'Mobile Apps',
-    filterGroup: 'mobile',
-    featured: true,
-    accent: 'purple',
-    mockupType: 'clubmilli',
-    metricBadge: 'Live Order Tracking',
-    summary:
-      'Led React Native mobile development for a laundry service booking app with real-time order tracking and Node.js/Express/MongoDB API integration.',
-    role: 'Lead React Native Developer',
-    impact: [
-      'Led mobile architecture for service scheduling, cart checkout, and real-time order status tracking.',
-      'Integrated Node.js, Express, and MongoDB APIs cleanly with backend engineers.',
-      'Improved customer visibility and pickup/delivery coordination across iOS and Android.',
-    ],
-    highlights: ['Led Mobile Dev', 'Live Order Tracking', 'MERN API Integration', 'iOS & Android'],
-    skills: ['React Native', 'JavaScript', 'Redux', 'Node.js', 'Express.js', 'MongoDB'],
-  },
-  {
-    id: 'pharmacy-web',
-    title: 'Pharmacy E-Commerce & Rx Platform',
-    subtitle: 'Healthcare Web Application',
-    category: 'Full-Stack Web',
-    filterGroup: 'web',
-    featured: true,
-    accent: 'cyan',
-    mockupType: 'pharmacy',
-    metricBadge: 'Next.js + React Query',
-    summary:
-      'Responsive e-commerce and prescription management platform built with Next.js and React Query for fast catalog search, cached server state, and secure ordering.',
-    role: 'Frontend / Full-Stack Developer',
-    impact: [
-      'Used React Query for instant cached medicine search, background revalidation, and cart mutations.',
-      'Implemented prescription upload & verification flows supporting secure checkout transactions.',
-      'Optimized mobile responsiveness and page performance across pharmaceutical workflows.',
-    ],
-    highlights: ['Prescription Management', 'React Query Caching', 'SSR / SEO Ready', 'Secure Checkout'],
-    skills: ['Next.js', 'React Query', 'TypeScript', 'Tailwind CSS', 'REST APIs'],
-  },
-  {
     id: 'auth-rbac-starter',
     title: 'Auth + RBAC Starter',
     subtitle: 'Backend API · Express + TypeScript',
@@ -314,28 +271,6 @@ export const PROJECTS = [
     ],
     highlights: ['Razorpay Payments', 'Admin Dashboard', 'AWS S3 & Lambda'],
     skills: ['Next.js', 'Material UI', 'Redux', 'Node.js', 'Express.js', 'MongoDB', 'AWS Lambda', 'Razorpay'],
-  },
-  {
-    id: 'shoe-3d',
-    title: '3D Shoe Customization Studio',
-    subtitle: 'Interactive Three.js Web App',
-    category: '3D & Interactive',
-    filterGroup: 'web',
-    featured: false,
-    accent: 'purple',
-    image: threejsImg,
-    liveUrl: 'https://shoecustomized.shantanusaha.in',
-    githubUrl: 'https://github.com/Sanuu05/3D-Shoe-Customisation',
-    metricBadge: 'Real-Time WebGL',
-    summary:
-      'Interactive 3D footwear configurator built with Three.js and React, enabling real-time color & material zone customization with smooth camera orbit controls.',
-    role: 'Creator & Frontend Engineer',
-    impact: [
-      'Built real-time 3D mesh material switching and interactive camera orbit controls.',
-      'Packaged with Vite + React + Material UI for fast loading and responsive controls.',
-    ],
-    highlights: ['Real-Time 3D', 'Mesh Material Switching', 'Open Source', 'Interactive UX'],
-    skills: ['React.js', 'Three.js', 'Vite', 'Material UI'],
   },
 ];
 
