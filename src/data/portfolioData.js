@@ -64,8 +64,8 @@ export const EXPERIENCE = [
     stack: ['React Native', 'React.js', 'Redux', 'Node.js', 'Express.js', 'MongoDB', 'App Store', 'Play Store'],
   },
   {
-    id: 'freelance',
-    shortName: 'Freelance MERN',
+    id: 'mern',
+    shortName: 'MERN Development',
     period: 'Nov 2021 – Mar 2023',
     badge: '1.5 Years',
     role: 'MERN Stack Developer',
@@ -348,52 +348,52 @@ export const SKILL_GROUPS = [
   },
 ];
 
-export const OFFERS = [
+export const EXPERTISE_AREAS = [
   {
     id: 'saas-portal',
-    title: 'SaaS Platform / Client Portal',
+    title: 'SaaS Platforms & Client Portals',
     description:
-      'Multi-tenant dashboards, admin panels, user roles, reports and secure authentication for your customers and team — Next.js, NestJS and PostgreSQL.',
-    startingAt: 'Projects from \u20B950,000',
+      'Multi-tenant dashboards, admin panels, user roles, reports and secure authentication — built end to end with Next.js, NestJS and PostgreSQL.',
+    highlight: 'Next.js · NestJS · PostgreSQL',
   },
   {
     id: 'react-native-app',
-    title: 'React Native Mobile App',
+    title: 'React Native Mobile Apps',
     description:
-      'iOS & Android apps for your product, store, service or operations team — connected to your APIs and shipped to both app stores.',
-    startingAt: 'Scoped with your project',
+      'Production iOS & Android apps connected to robust APIs, with native release pipelines for both app stores.',
+    highlight: 'iOS · Android · App Store releases',
   },
   {
     id: 'warehouse-dashboard',
-    title: 'Warehouse / Inventory Dashboard',
+    title: 'Warehouse & Inventory Systems',
     description:
-      'A speciality area: stock visibility, dispatch tracking, client-wise reports and role-based logins for warehouse and logistics teams — built like VaultFlow.',
-    startingAt: 'Projects from \u20B950,000',
+      'A speciality area: stock visibility, dispatch tracking, client-wise reports and role-based access for warehouse and logistics operations — like VaultFlow.',
+    highlight: 'Inventory · Dispatch · Role-based access',
   },
 ];
 
 export const PROCESS_STEPS = [
-  { id: 'discover', num: '01', title: 'Discover', description: 'A short call to understand your users, workflow and must-have features — then a clear scope and quote.' },
-  { id: 'build', num: '02', title: 'Build', description: 'Weekly progress you can click through, not just status updates. Clean, typed, production-ready code.' },
-  { id: 'launch', num: '03', title: 'Launch', description: 'Deployment, app-store submission and handover with documentation your team can actually use.' },
-  { id: 'support', num: '04', title: 'Support', description: 'Fixes, small improvements and new features after launch, so the product keeps moving.' },
+  { id: 'understand', num: '01', title: 'Understand', description: 'Start with the users, workflow and constraints — the problem first, then the architecture that fits it.' },
+  { id: 'build', num: '02', title: 'Build', description: 'Clean, typed, production-ready code, shipped in small verifiable steps rather than one big reveal.' },
+  { id: 'ship', num: '03', title: 'Ship', description: 'Deployment, app-store submission and documentation, so what is built actually reaches real users.' },
+  { id: 'improve', num: '04', title: 'Improve', description: 'Measure, fix and refine after launch — performance, reliability and the details users notice.' },
 ];
 
 export const FAQS = [
   {
-    q: 'What kind of projects do you take?',
-    a: 'SaaS platforms, dashboards, client portals, mobile apps and e-commerce builds. Warehouse and inventory systems are a speciality, not the only thing I build.',
+    q: 'What do you build best?',
+    a: 'SaaS platforms, dashboards, client portals and mobile apps. Warehouse and inventory systems are a speciality, not the only thing I build.',
   },
   {
-    q: 'How much does a project cost?',
-    a: 'Projects start from \u20B950,000. The final quote depends on scope and is fixed after a short scoping call — no surprise charges later.',
+    q: 'What is your core stack?',
+    a: 'Next.js, NestJS, TypeScript and PostgreSQL on the web; React Native for iOS and Android; Redis, queues and Docker where the system needs them.',
   },
   {
-    q: 'Can you work with our existing system?',
-    a: 'Yes. I can build on your current APIs, database or design, or take a product from idea to launch end to end.',
+    q: 'How do you approach a new system?',
+    a: 'Understand the workflow first, model the data carefully, then build in small steps with security — auth, roles and tenant isolation — designed in from day one.',
   },
   {
-    q: 'How fast will you reply?',
-    a: 'I usually reply within one business day. Tell me what you are building and your timeline, and I will tell you honestly if I am the right fit.',
+    q: 'Where are you based?',
+    a: 'Bengaluru, India. The contact section below is the fastest way to reach me — I usually reply within one business day.',
   },
 ];

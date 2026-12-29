@@ -89,7 +89,7 @@ function Contact() {
             </p>
             <p className="contact-availability">
               <span className="status-dot" aria-hidden="true" />
-              Available for select projects · usually replies within one business day
+              Bengaluru, India · usually replies within one business day
             </p>
 
             <div className="contact-direct-cards">
