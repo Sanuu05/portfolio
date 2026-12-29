@@ -257,7 +257,7 @@ export const PROJECTS = [
     featured: false,
     accent: 'cyan',
     mockupType: 'auth',
-    liveUrl: 'https://auth-rbac-starter.onrender.com',
+    liveUrl: 'https://auth.shantanusaha.in',
     githubUrl: 'https://github.com/Sanuu05/auth-rbac-starter',
     metricBadge: 'JWT Rotation · RBAC',
     summary:
@@ -281,7 +281,7 @@ export const PROJECTS = [
     accent: 'orange',
     mockupType: 'queue',
     githubUrl: 'https://github.com/Sanuu05/order-queue-service',
-    liveUrl: 'https://order-queue-service.onrender.com',
+    liveUrl: 'https://queue.shantanusaha.in',
     metricBadge: 'BullMQ · Redis · DLQ',
     summary:
       'Microservice-style order processing: an API service accepts orders instantly with 202 while worker services process them asynchronously from a Redis queue — with retries, exponential backoff, a dead-letter queue, and idempotency keys.',
