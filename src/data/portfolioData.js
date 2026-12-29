@@ -281,6 +281,7 @@ export const PROJECTS = [
     accent: 'orange',
     mockupType: 'queue',
     githubUrl: 'https://github.com/Sanuu05/order-queue-service',
+    liveUrl: 'https://order-queue-service.onrender.com',
     metricBadge: 'BullMQ · Redis · DLQ',
     summary:
       'Microservice-style order processing: an API service accepts orders instantly with 202 while worker services process them asynchronously from a Redis queue — with retries, exponential backoff, a dead-letter queue, and idempotency keys.',
