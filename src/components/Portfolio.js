@@ -82,39 +82,6 @@ function ProjectMockup({ type }) {
     );
   }
 
-  if (type === 'clubmilli') {
-    return (
-      <div
-        className="mockup-canvas"
-        style={{
-          background: 'radial-gradient(circle at 50% 15%, rgba(168,85,247,0.22), transparent 60%), #0d1427',
-        }}
-      >
-        <svg viewBox="0 0 320 175" width="100%" height="100%" fill="none" aria-hidden="true">
-          <rect x="50" y="14" width="102" height="150" rx="16" fill="#151f37" stroke="rgba(168,85,247,0.4)" />
-          <text x="64" y="38" fontSize="9" fill="#c084fc" fontFamily="JetBrains Mono, monospace">CLUB MILLI</text>
-          <rect x="62" y="48" width="78" height="40" rx="8" fill="rgba(14,251,216,0.1)" />
-          <text x="70" y="66" fontSize="8" fill="#0EFBD8" fontFamily="Inter, sans-serif">Order #CM-409</text>
-          <text x="70" y="79" fontSize="8" fill="#cbd5e1" fontFamily="Inter, sans-serif">Out for Pickup</text>
-          <rect x="62" y="96" width="78" height="18" rx="5" fill="rgba(255,255,255,0.06)" />
-          <rect x="62" y="120" width="78" height="24" rx="6" fill="rgba(243,102,55,0.25)" />
-          <text x="76" y="135" fontSize="8" fill="#fff" fontFamily="Inter, sans-serif">Track Driver</text>
-
-          <rect x="172" y="32" width="124" height="114" rx="12" fill="#111a2e" stroke="rgba(14,251,216,0.25)" />
-          <text x="184" y="54" fontSize="8.5" fill="#0EFBD8" fontFamily="JetBrains Mono, monospace">LIVE TRACKING</text>
-          <circle cx="192" cy="76" r="5" fill="#0EFBD8" />
-          <line x1="192" y1="81" x2="192" y2="100" stroke="rgba(14,251,216,0.4)" strokeDasharray="3 3" />
-          <circle cx="192" cy="105" r="5" fill="#F36637" />
-          <line x1="192" y1="110" x2="192" y2="128" stroke="rgba(255,255,255,0.2)" strokeDasharray="3 3" />
-          <circle cx="192" cy="133" r="5" fill="rgba(255,255,255,0.2)" />
-          <text x="205" y="79" fontSize="8.5" fill="#f8fafc" fontFamily="Inter, sans-serif">Pickup Scheduled</text>
-          <text x="205" y="108" fontSize="8.5" fill="#ff8a5b" fontFamily="Inter, sans-serif">Washing &amp; Care</text>
-          <text x="205" y="136" fontSize="8.5" fill="#94a3b8" fontFamily="Inter, sans-serif">Delivered</text>
-        </svg>
-      </div>
-    );
-  }
-
   if (type === 'auth') {
     return (
       <div
