@@ -303,6 +303,7 @@ export const PROJECTS = [
     featured: false,
     accent: 'orange',
     image: savvyImg,
+    liveUrl: 'https://savvysutra.shantanusaha.in',
     metricBadge: 'Full-Stack Build',
     summary:
       'Full-stack e-commerce jewelry storefront featuring authentication, Razorpay checkout, AWS Lambda/S3 media delivery, and an inventory admin dashboard.',
