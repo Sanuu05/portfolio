@@ -3298,3 +3298,36 @@ html { scroll-behavior: smooth; }
   .service-card-modern:hover .service-icon-box,
   .skill-card-modern:hover .skill-icon-wrap { transform: none; }
 }
+
+
+/* Expertise section — premium motion polish (visible by default) */
+.expertise-section { position: relative; overflow: hidden; }
+.expertise-section::before {
+  content: ''; position: absolute; inset: -40% -20% auto auto;
+  width: 560px; height: 560px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.14), transparent 65%);
+  pointer-events: none;
+  animation: expertise-glow-drift 14s ease-in-out infinite alternate;
+}
+@keyframes expertise-glow-drift {
+  from { transform: translate(0, 0) scale(1); opacity: .7; }
+  to { transform: translate(-70px, 50px) scale(1.12); opacity: 1; }
+}
+.expertise-card { position: relative; overflow: hidden; will-change: transform; }
+.expertise-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.09) 48%, transparent 62%);
+  transform: translateX(-120%); transition: transform .9s cubic-bezier(.22,1,.36,1);
+  pointer-events: none;
+}
+.expertise-card:hover::after { transform: translateX(120%); }
+.expertise-card .offer-price { letter-spacing: .02em; }
+.process-card { will-change: transform; }
+@media (hover: none) {
+  .expertise-card:hover::after { transform: translateX(-120%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .expertise-section::before { animation: none; }
+  .expertise-card::after { transition: none; display: none; }
+  .expertise-card, .process-card { transition: none; }
+}

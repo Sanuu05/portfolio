@@ -28,7 +28,7 @@ function About() {
             </h2>
           </div>
           <p className="section-editorial-copy">
-            From freelance MERN architecture and AWS deployments to App Store mobile launches and full-stack SaaS ownership in Bengaluru.
+            From MERN architecture and AWS deployments to App Store mobile launches and full-stack SaaS ownership in Bengaluru.
           </p>
         </motion.div>
 

@@ -1,66 +1,73 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { OFFERS, PROCESS_STEPS, FAQS } from '../data/portfolioData';
+import { motion, useReducedMotion } from 'framer-motion';
+import { EXPERTISE_AREAS, PROCESS_STEPS, FAQS } from '../data/portfolioData';
 
-// Freelance offers live below Projects/Skills on purpose: this portfolio is
-// also used for job applications, so recruiters see experience and work
-// first, and clients find pricing further down the page.
+// Areas of expertise + how I work. Content stays visible by default
+// (opacity starts at 1); motion only eases position, and is disabled
+// entirely when the visitor prefers reduced motion.
+const EASE = [0.22, 1, 0.36, 1];
+
 function WorkWithMe() {
+  const reduceMotion = useReducedMotion();
+  const rise = (delay = 0) =>
+    reduceMotion
+      ? {}
+      : {
+          initial: { opacity: 1, y: 26 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, amount: 0.25 },
+          transition: { duration: 0.7, delay, ease: EASE },
+        };
+  const hover = reduceMotion ? {} : { whileHover: { y: -6, scale: 1.015 } };
+
   return (
-    <section id="work-with-me" className="section-block section-alt-surface">
+    <section id="work-with-me" className="section-block section-alt-surface expertise-section">
       <div className="section-inner">
-        <motion.div
-          className="section-header-editorial"
-          initial={{ opacity: 1, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5 }}
-        >
+        <motion.div className="section-header-editorial" {...rise()}>
           <div>
-            <span className="section-index">05 // WORK WITH ME</span>
+            <span className="section-index">05 // WHAT I BUILD</span>
             <h2 className="section-title">
-              Have a project in <span className="text-gradient">mind?</span>
+              Areas of <span className="text-gradient">expertise</span>
             </h2>
           </div>
           <p className="section-editorial-copy">
-            Alongside my full-time role, I take on a small number of select projects —
-            one developer, end to end, across web, mobile and the APIs behind them.
+            Full-stack products across web, mobile and the APIs behind them —
+            designed, built and shipped end to end.
           </p>
         </motion.div>
 
         <div className="offers-grid">
-          {OFFERS.map((offer, index) => (
+          {EXPERTISE_AREAS.map((area, index) => (
             <motion.div
-              key={offer.id}
-              className="offer-card"
-              initial={{ opacity: 1, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.45, delay: index * 0.08 }}
-              whileHover={{ y: -5 }}
+              key={area.id}
+              className="offer-card expertise-card"
+              {...rise(index * 0.12)}
+              {...hover}
+              transition={{ duration: 0.45, ease: EASE }}
             >
-              <h4>{offer.title}</h4>
-              <p>{offer.description}</p>
-              <span className="offer-price">{offer.startingAt}</span>
+              <h4>{area.title}</h4>
+              <p>{area.description}</p>
+              <span className="offer-price">{area.highlight}</span>
             </motion.div>
           ))}
         </div>
-        <p className="offers-note">
-          Final quote after a short scoping call. Usually replies within one business day.{' '}
-          <a href="#contactme">Tell me about your project</a>
-        </p>
+        <motion.p className="offers-note" {...rise(0.15)}>
+          Curious about the systems behind these?{' '}
+          <a href="#contactme">Say hello</a>
+        </motion.p>
 
         <div className="process-strip">
-          <h3 className="offers-heading">How We&apos;ll Work Together</h3>
+          <motion.h3 className="offers-heading" {...rise()}>
+            How I Work
+          </motion.h3>
           <div className="process-grid">
             {PROCESS_STEPS.map((step, index) => (
               <motion.div
                 key={step.id}
                 className="process-card"
-                initial={{ opacity: 1, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.45, delay: index * 0.09 }}
+                {...rise(index * 0.1)}
+                {...hover}
+                transition={{ duration: 0.45, ease: EASE }}
               >
                 <span className="process-num">{step.num}</span>
                 <h4>{step.title}</h4>
@@ -71,13 +78,15 @@ function WorkWithMe() {
         </div>
 
         <div className="faq-strip">
-          <h3 className="offers-heading">Common Questions</h3>
+          <motion.h3 className="offers-heading" {...rise()}>
+            Common Questions
+          </motion.h3>
           <div className="faq-list">
-            {FAQS.map((faq) => (
-              <details key={faq.q} className="faq-item">
+            {FAQS.map((faq, index) => (
+              <motion.details key={faq.q} className="faq-item" {...rise(index * 0.08)}>
                 <summary>{faq.q}</summary>
                 <p>{faq.a}</p>
-              </details>
+              </motion.details>
             ))}
           </div>
         </div>
