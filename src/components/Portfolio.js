@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BsFillArrowUpRightCircleFill, BsGithub } from 'react-icons/bs';
 import { HiOutlineX, HiOutlineDocumentText, HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';
@@ -15,13 +15,47 @@ const FILTER_TABS = [
 
 function VaultFlowVideo({ poster, className }) {
   const [src, setSrc] = useState(null);
-  useEffect(() => {
-    let live = true;
-    import('../data/vaultflowVideo').then((m) => { if (live) setSrc(m.default); }).catch(() => {});
-    return () => { live = false; };
-  }, []);
+  const [playing, setPlaying] = useState(false);
+  const videoRef = useRef(null);
+  const load = () => {
+    if (!src) import('../data/vaultflowVideo').then((m) => setSrc(m.default)).catch(() => {});
+  };
+  const play = () => {
+    load();
+    const v = videoRef.current;
+    if (v && v.src) { v.play().then(() => setPlaying(true)).catch(() => {}); }
+    else setPlaying(true);
+  };
+  const stop = () => {
+    const v = videoRef.current;
+    if (v) { v.pause(); v.currentTime = 0; }
+    setPlaying(false);
+  };
   return (
-    <video className={className} src={src || undefined} poster={poster} autoPlay muted loop playsInline preload="metadata" aria-label="VaultFlow demo video" />
+    <div
+      className="vaultflow-hover"
+      onMouseEnter={play}
+      onMouseLeave={stop}
+      onClick={() => (playing ? stop() : play())}
+      role="button"
+      aria-label={playing ? 'Pause VaultFlow demo video' : 'Play VaultFlow demo video'}
+      title="Hover to play demo"
+    >
+      <video
+        ref={videoRef}
+        className={className}
+        src={src || undefined}
+        poster={poster}
+        muted
+        loop
+        playsInline
+        preload="none"
+        onCanPlay={() => { if (playing && videoRef.current) videoRef.current.play().catch(() => {}); }}
+        style={{ opacity: playing ? 1 : 0 }}
+      />
+      {!playing && <img src={poster} alt="VaultFlow — product screenshot" loading="lazy" />}
+      {!playing && <span className="vaultflow-play-badge">&#9654; Hover to play</span>}
+    </div>
   );
 }
 
