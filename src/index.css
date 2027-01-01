@@ -3452,3 +3452,43 @@ html { scroll-behavior: smooth; }
 .vaultflow-hover video,.vaultflow-hover img{width:100%;height:100%;object-fit:cover;display:block}
 .vaultflow-hover img{position:absolute;inset:0}
 .vaultflow-play-badge{position:absolute;right:12px;bottom:12px;z-index:2;background:rgba(10,10,20,.85);color:#fff;border:1px solid rgba(249,115,22,.8);border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:600;pointer-events:none}
+
+/* Live-check fixes 2027-01-02: hover video, stats row, IDE clip, skill labels */
+/* 1-2. VaultFlow video: full frame, never cropped; poster underneath */
+.vaultflow-hover { background: #0b1220; overflow: hidden; }
+.vaultflow-hover video,
+.project-thumb video,
+.drawer-visual video { object-fit: contain; background: #0b1220; }
+.vaultflow-hover img { object-fit: contain; background: #0b1220; }
+.project-card-modern:hover .vaultflow-hover img { transform: none; }
+
+/* 3. Hero stats: one row on desktop, smaller type so third never wraps */
+@media (min-width: 769px) {
+  .hero-hybrid .hero-a-stats { flex-wrap: nowrap; gap: 28px; }
+  .hero-hybrid .hero-a-stat { flex: 1 1 0; min-width: 0; padding-left: 12px; }
+  .hero-hybrid .hero-a-stat strong { font-size: 21px; white-space: nowrap; }
+  .hero-hybrid .hero-a-stat span { font-size: 13.5px; line-height: 1.4; }
+}
+
+/* 4. IDE panel: nothing clipped at right edge */
+.ide-window, .ide-body, .ide-editor, .ide-code { min-width: 0; }
+.ide-titlebar { flex-wrap: wrap; }
+.ide-tabs { flex: 1 1 auto; min-width: 0; }
+.ide-tab { padding: 7px 9px; font-size: 0.68rem; }
+.ide-mode-controls { flex-shrink: 0; }
+.ide-editor { overflow-x: hidden; }
+.ide-code { overflow: hidden; }
+.ide-line { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+.ide-statusbar { flex-wrap: wrap; gap: 4px 12px; }
+.ide-status-group { flex-wrap: wrap; min-width: 0; }
+
+/* 5. Skill labels: full text, wrap instead of ellipsis */
+.skill-name { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; line-height: 1.3; }
+.skill-meta { flex: 1 1 auto; }
+.skills-grid-modern { grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); }
+@media (max-width: 768px) {
+  .skills-grid-modern { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 360px) {
+  .skills-grid-modern { grid-template-columns: 1fr; }
+}
