@@ -3429,3 +3429,20 @@ html { scroll-behavior: smooth; }
   .hero-hybrid .ide-editor { overflow-x: auto; }
   .hero-hybrid .hero-a-stats { gap: 24px; margin-top: 40px; }
 }
+
+/* Hero polish: proof line, compact mobile, reduced motion */
+.hero-a-proof { color: var(--text-secondary, #a8b6c8); font-size: 15px; margin: -20px 0 32px; }
+.hero-a-proof::before { content: ''; display: inline-block; width: 22px; height: 2px; background: #f97316; vertical-align: middle; margin-right: 10px; }
+@media (max-width: 640px) {
+  .hero-hybrid { padding: 72px 18px 48px; }
+  .hero-hybrid-grid { gap: 32px; }
+  .hero-hybrid .hero-a-heading { font-size: clamp(38px, 11vw, 52px); margin: 18px 0; }
+  .hero-a-sub { font-size: 16px; margin-bottom: 18px; }
+  .hero-a-proof { font-size: 13.5px; margin: -6px 0 22px; }
+  .hero-hybrid .hero-a-stats { margin-top: 28px; gap: 18px; }
+  .hero-hybrid .hero-a-stat strong { font-size: 19px; }
+  .hero-a-stat span { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-hybrid *, .hero-hybrid *::before, .hero-hybrid *::after { animation: none !important; transition: none !important; }
+}

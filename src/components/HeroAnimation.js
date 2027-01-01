@@ -59,10 +59,10 @@ const CODE_TABS = [
   },
   {
     id: 'vaultflow',
-    filename: 'orders.api.ts',
-    lang: 'Node · MongoDB',
+    filename: 'vaultflow/inventory.ts',
+    lang: 'VaultFlow · Node · MongoDB',
     lines: [
-      [['cmt', '// VaultFlow — Order & Dispatch Tracking API']],
+      [['cmt', '// VaultFlow — multi-tenant inventory, RBAC + audit trail']],
       [['kw', 'import'], ['punc', ' { '], ['typ', 'Router'], ['punc', ' } '], ['kw', 'from'], ['str', " 'express'"], ['punc', ';']],
       [['kw', 'import'], ['punc', ' { '], ['typ', 'OrderModel'], ['punc', ' } '], ['kw', 'from'], ['str', " '../models/order'"], ['punc', ';']],
       [],
@@ -70,9 +70,10 @@ const CODE_TABS = [
       [],
       [['prop', 'orderRouter'], ['punc', '.'], ['fn', 'get'], ['punc', '('], ['str', "'/:id/track'"], ['punc', ', '], ['kw', 'async'], ['punc', ' ('], ['prop', 'req'], ['punc', ', '], ['prop', 'res'], ['punc', ') => {']],
       [['punc', '  '], ['kw', 'const'], ['punc', ' '], ['prop', 'order'], ['punc', ' = '], ['kw', 'await'], ['punc', ' '], ['typ', 'OrderModel'], ['punc', '.'], ['fn', 'findById'], ['punc', '('], ['prop', 'req'], ['punc', '.'], ['prop', 'params'], ['punc', '.'], ['prop', 'id'], ['punc', ')']],
-      [['punc', '    .'], ['fn', 'select'], ['punc', '('], ['str', "'status dispatchSlot eta items'"], ['punc', ')']],
+      [['punc', '    .'], ['fn', 'select'], ['punc', '('], ['str', "'status stock warehouse auditLog'"], ['punc', ')']],
       [['punc', '    .'], ['fn', 'lean'], ['punc', '();']],
       [],
+      [['cmt', '  // requireRole(\'warehouse-admin\') · every change audit-logged']],
       [['punc', '  '], ['kw', 'if'], ['punc', ' (!'], ['prop', 'order'], ['punc', ') '], ['kw', 'return'], ['punc', ' '], ['prop', 'res'], ['punc', '.'], ['fn', 'status'], ['punc', '(404).'], ['fn', 'json'], ['punc', '({ '], ['prop', 'ok'], ['punc', ': '], ['kw', 'false'], ['punc', ' });']],
       [['punc', '  '], ['kw', 'return'], ['punc', ' '], ['prop', 'res'], ['punc', '.'], ['fn', 'json'], ['punc', '({ '], ['prop', 'ok'], ['punc', ': '], ['kw', 'true'], ['punc', ', '], ['prop', 'data'], ['punc', ': '], ['prop', 'order'], ['punc', ' });']],
       [['punc', '});']],
@@ -87,9 +88,9 @@ const VANTARA_RECORDS = [
 ];
 
 const SAAS_RANGES = {
-  '7D': { path: 'M8 78 L58 62 L108 68 L158 46 L208 50 L258 28 L308 18', throughput: '18.4k req/m', p95: '38ms' },
-  '30D': { path: 'M8 82 L58 70 L108 54 L158 58 L208 38 L258 32 L308 14', throughput: '74.2k req/m', p95: '41ms' },
-  '90D': { path: 'M8 84 L58 74 L108 66 L158 44 L208 42 L258 24 L308 10', throughput: '218k req/m', p95: '36ms' },
+  '7D': { path: 'M8 78 L58 62 L108 68 L158 46 L208 50 L258 28 L308 18', throughput: 'GraphQL', p95: 'Prisma' },
+  '30D': { path: 'M8 82 L58 70 L108 54 L158 58 L208 38 L258 32 L308 14', throughput: 'NestJS', p95: 'PostgreSQL' },
+  '90D': { path: 'M8 84 L58 74 L108 66 L158 44 L208 42 L258 24 L308 10', throughput: 'Enterprise SaaS', p95: 'Production' },
 };
 
 const ORDER_STEPS = ['Placed', 'Packed', 'Dispatched', 'Delivered'];
@@ -159,7 +160,7 @@ function LivePreviewPane({ tabId }) {
         <div className="ide-preview-top">
           <div>
             <span className="ide-preview-kicker">GRAPHQL + PRISMA WORKSPACE</span>
-            <div className="ide-preview-title">SaaS Telemetry</div>
+            <div className="ide-preview-title">Enterprise SaaS Workspace</div>
           </div>
           <div className="ide-mini-filters" style={{ marginBottom: 0 }}>
             {Object.keys(SAAS_RANGES).map((r) => (
@@ -177,11 +178,11 @@ function LivePreviewPane({ tabId }) {
 
         <div className="ide-kpi-row">
           <div className="ide-kpi">
-            <span>Throughput</span>
+            <span>API</span>
             <strong>{data.throughput}</strong>
           </div>
           <div className="ide-kpi">
-            <span>P95 Latency</span>
+            <span>Data layer</span>
             <strong style={{ color: 'var(--accent-cyan)' }}>{data.p95}</strong>
           </div>
         </div>
@@ -208,8 +209,8 @@ function LivePreviewPane({ tabId }) {
     <div className="ide-preview-pane">
       <div className="ide-preview-top">
         <div>
-          <span className="ide-preview-kicker">NEXT.JS · NODE + MONGODB</span>
-          <div className="ide-preview-title">VaultFlow Order #VF-409</div>
+          <span className="ide-preview-kicker">VAULTFLOW · WAREHOUSE INVENTORY</span>
+          <div className="ide-preview-title">VaultFlow Inventory</div>
         </div>
         <span className="ide-sync-pill ok">Tap any stage</span>
       </div>
@@ -234,7 +235,7 @@ function LivePreviewPane({ tabId }) {
       <div className="ide-preview-row" style={{ marginTop: 14 }}>
         <div>
           <div className="ide-row-id">CURRENT STATUS</div>
-          <div className="ide-row-title">{ORDER_STEPS[orderStep]} · Dispatch Slot</div>
+          <div className="ide-row-title">{ORDER_STEPS[orderStep]} · RBAC roles · Audit trail</div>
         </div>
         <span className="ide-row-badge clinical">
           {orderStep === 3 ? 'Completed' : 'Live'}
@@ -245,7 +246,7 @@ function LivePreviewPane({ tabId }) {
 }
 
 function HeroAnimation() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(2);
   const [mode, setMode] = useState('code');
   const [paused, setPaused] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -254,7 +255,7 @@ function HeroAnimation() {
     if (paused || mode === 'preview') return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % CODE_TABS.length);
-    }, 6500);
+    }, 9000);
     return () => clearInterval(timer);
   }, [paused, mode]);
 
@@ -392,9 +393,9 @@ function HeroAnimation() {
                     <motion.div
                       key={`${currentTab.id}-${i}`}
                       className="ide-line"
-                      initial={{ opacity: 1, x: -6 }}
+                      initial={{ opacity: 1, x: -3 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.16, delay: i * 0.022 }}
+                      transition={{ duration: 0.16, delay: i * 0.012 }}
                     >
                       {tokens.length === 0 ? (
                         '\u00a0'
