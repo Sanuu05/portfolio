@@ -17,30 +17,40 @@ function VaultFlowVideo({ poster, className }) {
   const [src, setSrc] = useState(null);
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef(null);
-  const load = () => {
-    if (!src) import('../data/vaultflowVideo').then((m) => setSrc(m.default)).catch(() => {});
-  };
-  const play = () => {
-    load();
-    const v = videoRef.current;
-    if (v && v.src) { v.play().then(() => setPlaying(true)).catch(() => {}); }
-    else setPlaying(true);
+  const wantPlayRef = useRef(false); // true only while hovering (desktop) or toggled on (touch)
+
+  const start = () => {
+    wantPlayRef.current = true;
+    const begin = () => {
+      const v = videoRef.current;
+      if (v && wantPlayRef.current) v.play().catch(() => {});
+    };
+    if (src) begin();
+    else import('../data/vaultflowVideo').then((m) => { setSrc(m.default); }).catch(() => {});
   };
   const stop = () => {
+    wantPlayRef.current = false;
     const v = videoRef.current;
-    if (v) { v.pause(); v.currentTime = 0; }
+    if (v) { v.pause(); try { v.currentTime = 0; } catch (e) { /* not loaded yet */ } }
     setPlaying(false);
+  };
+  const handleClick = (e) => {
+    // Desktop is hover-only; click toggles only on touch / no-hover devices.
+    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    e.stopPropagation();
+    if (wantPlayRef.current) stop(); else start();
   };
   return (
     <div
       className="vaultflow-hover"
-      onMouseEnter={play}
+      onMouseEnter={start}
       onMouseLeave={stop}
-      onClick={() => (playing ? stop() : play())}
+      onClick={handleClick}
       role="button"
       aria-label={playing ? 'Pause VaultFlow demo video' : 'Play VaultFlow demo video'}
       title="Hover to play demo"
     >
+      <img src={poster} alt="VaultFlow — product screenshot" loading="lazy" />
       <video
         ref={videoRef}
         className={className}
@@ -50,10 +60,11 @@ function VaultFlowVideo({ poster, className }) {
         loop
         playsInline
         preload="none"
-        onCanPlay={() => { if (playing && videoRef.current) videoRef.current.play().catch(() => {}); }}
+        onCanPlay={() => { if (wantPlayRef.current && videoRef.current) videoRef.current.play().catch(() => {}); }}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
         style={{ opacity: playing ? 1 : 0 }}
       />
-      {!playing && <img src={poster} alt="VaultFlow — product screenshot" loading="lazy" />}
       {!playing && <span className="vaultflow-play-badge">&#9654; Hover to play</span>}
     </div>
   );
