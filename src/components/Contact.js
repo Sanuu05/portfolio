@@ -82,10 +82,10 @@ function Contact() {
           >
             <span className="section-index">06 // GET IN TOUCH</span>
             <h2 className="section-title" style={{ textAlign: 'left', marginBottom: 16 }}>
-              Let&apos;s Build Something <span className="text-gradient">Outstanding</span>
+              Get in <span className="text-gradient">Touch</span>
             </h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '1.02rem', lineHeight: 1.75 }}>
-              Open to impactful Full-Stack &amp; React Native engineering roles, SaaS architecture work, and technical collaborations.
+              For engineering discussions, project deep-dives or collaboration ideas, email is the fastest way to reach me.
             </p>
             <p className="contact-availability">
               <span className="status-dot" aria-hidden="true" />
@@ -222,12 +222,12 @@ function Contact() {
 
                 <div className="field-group">
                   <label htmlFor="contact-msg" className="field-label">
-                    Project or Opportunity Details
+                    Message
                   </label>
                   <textarea
                     id="contact-msg"
                     className="field-control"
-                    placeholder="Tell me about your team, role, or product idea..."
+                    placeholder="Tell me what you would like to discuss..."
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     required

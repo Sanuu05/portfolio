@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { EXPERTISE_AREAS, PROCESS_STEPS, FAQS } from '../data/portfolioData';
+import { EXPERTISE_AREAS, FAQS } from '../data/portfolioData';
 
 // Areas of expertise + how I work. Content stays visible by default
 // (opacity starts at 1); motion only eases position, and is disabled
@@ -55,27 +55,6 @@ function WorkWithMe() {
           Curious about the systems behind these?{' '}
           <a href="#contactme">Say hello</a>
         </motion.p>
-
-        <div className="process-strip">
-          <motion.h3 className="offers-heading" {...rise()}>
-            How I Work
-          </motion.h3>
-          <div className="process-grid">
-            {PROCESS_STEPS.map((step, index) => (
-              <motion.div
-                key={step.id}
-                className="process-card"
-                {...rise(index * 0.1)}
-                {...hover}
-                transition={{ duration: 0.45, ease: EASE }}
-              >
-                <span className="process-num">{step.num}</span>
-                <h4>{step.title}</h4>
-                <p>{step.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
 
         <div className="faq-strip">
           <motion.h3 className="offers-heading" {...rise()}>

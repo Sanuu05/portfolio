@@ -3,13 +3,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { BsFillArrowUpRightCircleFill, BsGithub } from 'react-icons/bs';
 import { HiOutlineX, HiOutlineDocumentText, HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';
 import SpotlightCard from './SpotlightCard';
-import { PROJECTS, OTHER_BUILDS } from '../data/portfolioData';
+import { PROJECTS } from '../data/portfolioData';
 
 const FILTER_TABS = [
   { id: 'all', label: 'All Projects' },
   { id: 'enterprise', label: 'Enterprise & SaaS' },
   { id: 'mobile', label: 'Mobile Apps' },
-  { id: 'web', label: 'Web & 3D' },
+  { id: 'web', label: 'Web' },
 ];
 
 function ProjectMockup({ type }) {
@@ -222,7 +222,7 @@ function Portfolio({ selectedProject, onSelectProject }) {
             </h2>
           </div>
           <p className="section-editorial-copy">
-            Enterprise wildlife systems, SaaS modules, consumer mobile apps, and real-time 3D web experiences. Click any project to open the engineering case study.
+            Enterprise SaaS, production mobile apps and backend services. Click any project to open the engineering case study.
           </p>
         </motion.div>
 
@@ -274,7 +274,7 @@ function Portfolio({ selectedProject, onSelectProject }) {
                         {project.metricBadge || project.category}
                       </span>
                       {project.image ? (
-                        <img src={project.image} alt={project.title} loading="lazy" />
+                        <img src={project.image} alt={`${project.title} — product screenshot`} loading="lazy" />
                       ) : (
                         <ProjectMockup type={project.mockupType} />
                       )}
@@ -348,21 +348,6 @@ function Portfolio({ selectedProject, onSelectProject }) {
             })}
           </AnimatePresence>
         </motion.div>
-
-        <motion.div
-          className="other-builds-strip"
-          initial={{ opacity: 1, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.45 }}
-        >
-          <span className="other-builds-label">Also Delivered Across:</span>
-          {OTHER_BUILDS.map((build) => (
-            <span key={build} className="tag-pill-cyan">
-              {build}
-            </span>
-          ))}
-        </motion.div>
       </div>
 
       {/* Right-Hand Slide-Over Case Study Drawer */}
@@ -421,7 +406,7 @@ function Portfolio({ selectedProject, onSelectProject }) {
 
               <div className="drawer-visual">
                 {selectedProject.image ? (
-                  <img src={selectedProject.image} alt={selectedProject.title} />
+                  <img src={selectedProject.image} alt={`${selectedProject.title} — product screenshot`} />
                 ) : (
                   <ProjectMockup type={selectedProject.mockupType} />
                 )}

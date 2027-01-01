@@ -85,10 +85,6 @@ function Home({ onOpenCommandPalette }) {
             </span>
           </motion.div>
 
-          <motion.span variants={itemVariants} className="hero-greeting">
-            shantanusaha.in · Bengaluru, India
-          </motion.span>
-
           <motion.h1 variants={itemVariants} className="hero-heading">
             {PROFILE.name}
             <span className="hero-heading-role text-gradient">
@@ -97,22 +93,15 @@ function Home({ onOpenCommandPalette }) {
           </motion.h1>
 
           <motion.p variants={itemVariants} className="hero-bio">
-            I build <strong>SaaS platforms, dashboards and mobile apps</strong> — with deep
-            experience in <strong>warehouse &amp; inventory systems</strong>. From{' '}
-            <strong>Reliance Vantara</strong> workflows to App Store releases with{' '}
-            <strong>40% faster startup</strong>, using Next.js, NestJS and React Native.
+            Full-stack engineer building <strong>SaaS platforms</strong> and production
+            mobile apps — currently on enterprise SaaS and the Vantara app in Bengaluru,
+            with <strong>warehouse &amp; inventory systems</strong> as a speciality.
           </motion.p>
-
-          <motion.div variants={itemVariants} className="hero-focus-row" aria-label="Areas of work">
-            {['SaaS Platforms', 'Mobile Apps', 'E-commerce', 'Warehouse Systems'].map((area) => (
-              <span key={area} className="hero-focus-chip">{area}</span>
-            ))}
-          </motion.div>
 
           <motion.div variants={itemVariants} className="hero-cta-group">
             <MagneticAction>
-              <a href="#contactme" className="btn-primary-gradient">
-                <span>Let&apos;s Build Together</span>
+              <a href="#portfolio" className="btn-primary-gradient">
+                <span>See Selected Work</span>
                 <FiArrowRight />
               </a>
             </MagneticAction>

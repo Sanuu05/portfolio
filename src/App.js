@@ -16,15 +16,6 @@ import { PROFILE } from './data/portfolioData';
 function App() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [accentTheme, setAccentTheme] = useState('default');
-
-  useEffect(() => {
-    if (accentTheme === 'default') {
-      document.documentElement.removeAttribute('data-theme');
-    } else {
-      document.documentElement.setAttribute('data-theme', accentTheme);
-    }
-  }, [accentTheme]);
 
   useEffect(() => {
     // Direct anchor loads (/#portfolio, /#contact) must land on visible content
@@ -85,8 +76,6 @@ function App() {
           onClose={() => setCmdOpen(false)}
           onSelectProject={setSelectedProject}
           onCopyEmail={handleCopyEmail}
-          accentTheme={accentTheme}
-          onChangeTheme={setAccentTheme}
         />
       </div>
     </MotionConfig>
