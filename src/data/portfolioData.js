@@ -17,10 +17,8 @@ export const PROFILE = {
     telegram: 'https://t.me/sanuu_mern',
   },
   stats: [
-    { num: 4, suffix: '+', label: 'Years Coding', accent: 'orange' },
-    { num: 3, suffix: '+', label: 'Yrs Corporate', accent: 'cyan' },
-    { num: 40, suffix: '%', label: 'Faster Load Times', accent: 'orange' },
-    { text: 'iOS & Web', label: 'Store & Cloud Shipped', accent: 'cyan' },
+    { num: 3, suffix: '+', label: 'Years Professional Experience', accent: 'orange' },
+    { text: 'iOS & Android', label: 'Apps Shipped to Stores', accent: 'orange' },
   ],
 };
 
@@ -52,11 +50,11 @@ export const EXPERIENCE = [
     role: 'React Native Developer',
     company: 'Desun Technology Pvt. Ltd.',
     location: 'India',
-    metric: { value: '-40%', label: 'App startup & load time reduction' },
+    metric: { value: 'iOS & Android', label: 'Production store releases' },
     summary:
       'Engineered cross-platform iOS & Android applications, resolved deep native dependency conflicts, and owned App Store & Play Store production releases.',
     highlights: [
-      'Cut mobile application load times by 40% via bundle splitting, memoization, and network optimization.',
+      'Improved mobile startup and load performance via bundle splitting, memoization, and network optimization.',
       'Resolved complex native & JS package version conflicts across iOS Xcode and Android Gradle pipelines.',
       'Shipped compliant production releases to both the Apple App Store and Google Play Store.',
       'Built RESTful APIs with Node.js, Express.js, and MongoDB alongside React.js + Redux web portals.',
@@ -69,11 +67,11 @@ export const EXPERIENCE = [
     period: 'Nov 2021 – Mar 2023',
     badge: '1.5 Years',
     role: 'MERN Stack Developer',
-    company: 'Independent Consulting',
+    company: 'Full-Stack Project Work',
     location: 'Remote',
     metric: { value: 'SOLID + AWS', label: 'Clean schemas & cloud deploys' },
     summary:
-      'Architected and deployed full-stack client applications with normalized MongoDB schemas, SOLID-refactored TypeScript/JavaScript codebases, and AWS hosting.',
+      'Architected and deployed full-stack applications with normalized MongoDB schemas, SOLID-refactored TypeScript/JavaScript codebases, and AWS hosting.',
     highlights: [
       'Designed indexed MongoDB schemas tailored for fast aggregation and predictable query performance.',
       'Refactored legacy JS/TS codebases using SOLID principles to improve testability and maintainability.',
@@ -130,10 +128,10 @@ export const SERVICES = [
   {
     id: 'commerce',
     num: '04',
-    title: 'Commerce & Interactive Experiences',
+    title: 'Commerce Platforms',
     description:
-      'High-conversion storefronts, prescription portals, Razorpay/Stripe checkout flows, React Query server-state sync, and Three.js 3D configurators.',
-    highlights: ['React Query', 'Razorpay & Stripe', 'Three.js 3D UI'],
+      'Storefronts with Razorpay/Stripe checkout flows, order tracking, and React Query server-state sync.',
+    highlights: ['React Query', 'Razorpay & Stripe', 'Order Tracking'],
   },
 ];
 
@@ -153,7 +151,7 @@ export const PROJECTS = [
     metricBadge: 'Multi-Tenant SaaS · Demo on request',
     demoNote: 'The live app is login-protected. Ask me for a guided demo — screenshots and the case study below show the dashboard.',
     summary:
-      'Multi-tenant warehouse, inventory, and fulfillment SaaS platform built with Next.js 16, NestJS 11, Prisma ORM, and PostgreSQL — featuring organization-scoped RBAC, stock movement ledgers, suppliers, purchase orders, and full order lifecycles.',
+      'Warehouse teams lose track of stock across locations and orders. VaultFlow gives each organization one workspace for inventory, suppliers, purchase orders and order fulfilment — with role-based access and a full stock-movement audit trail. Built with Next.js, NestJS, Prisma and PostgreSQL.',
     role: 'Full-Stack Creator & Architect',
     impact: [
       'Architected a multi-tenant PostgreSQL schema in Prisma tracking organizations, warehouses, reserved inventory, stock movement audit trails, suppliers, and purchase orders.',
@@ -254,32 +252,27 @@ export const PROJECTS = [
   {
     id: 'savvy-sutra',
     title: 'Savvy Sutra',
-    subtitle: 'E-Commerce Jewelry Platform',
+    subtitle: 'Live E-Commerce Jewellery Store',
     category: 'Full-Stack Web',
     filterGroup: 'web',
     featured: false,
     accent: 'orange',
     image: savvyImg,
     liveUrl: 'https://savvysutra.shantanusaha.in',
-    metricBadge: 'Full-Stack Build',
+    metricBadge: 'Live Store · Production Fix Jan 2027',
     summary:
-      'Full-stack e-commerce jewelry storefront featuring authentication, Razorpay checkout, AWS Lambda/S3 media delivery, and an inventory admin dashboard.',
+      'Live jewellery storefront with Razorpay checkout and a serverless AWS backend (React frontend, Lambda API). In Jan 2027 I diagnosed a production outage — a dead API domain in the frontend config plus CORS — and restored categories and products end to end.',
     role: 'Full-Stack Developer',
     impact: [
+      'Traced blank categories to the frontend calling a dead API domain from an unused-looking config file, fixed the config and CORS, and verified the live store end to end.',
       'Integrated Razorpay payment verification, order lifecycle tracking, and admin inventory controls.',
-      'Combined Next.js + Redux with AWS S3 & Lambda for fast asset delivery and serverless functions.',
+      'React + Redux frontend on Netlify with a serverless AWS Lambda / API Gateway backend.',
     ],
     highlights: ['Razorpay Payments', 'Admin Dashboard', 'AWS S3 & Lambda'],
-    skills: ['Next.js', 'Material UI', 'Redux', 'Node.js', 'Express.js', 'MongoDB', 'AWS Lambda', 'Razorpay'],
+    skills: ['React.js', 'Redux', 'Material UI', 'AWS Lambda', 'API Gateway', 'Razorpay'],
   },
 ];
 
-export const OTHER_BUILDS = [
-  'POS Web Apps',
-  'Gym Management Systems',
-  'Car Rental Platforms',
-  'Custom E-Commerce Builds',
-];
 
 export const SKILL_GROUPS = [
   {
@@ -288,9 +281,7 @@ export const SKILL_GROUPS = [
     tagline: 'Production iOS & Android engineering',
     items: [
       { name: 'React Native', level: 'Core', iconKey: 'reactnative' },
-      { name: 'iOS App Store', level: 'Shipped', iconKey: 'apple' },
-      { name: 'Google Play Store', level: 'Shipped', iconKey: 'android' },
-      { name: 'Google Maps SDK', level: 'SDK', iconKey: 'maps' },
+      { name: 'App Store & Play Store', level: 'Shipped', iconKey: 'apple' },
     ],
   },
   {
@@ -301,13 +292,7 @@ export const SKILL_GROUPS = [
       { name: 'React.js', level: 'Core', iconKey: 'react' },
       { name: 'Next.js', level: 'Core', iconKey: 'nextjs' },
       { name: 'TypeScript', level: 'Core', iconKey: 'typescript' },
-      { name: 'JavaScript (ES6+)', level: 'Core', iconKey: 'javascript' },
       { name: 'Redux / RTK', level: 'State', iconKey: 'redux' },
-      { name: 'React Query', level: 'Data', iconKey: 'reactquery' },
-      { name: 'Tailwind CSS', level: 'Styling', iconKey: 'tailwind' },
-      { name: 'Material UI', level: 'UI Kit', iconKey: 'mui' },
-      { name: 'Bootstrap', level: 'UI Kit', iconKey: 'bootstrap' },
-      { name: 'HTML5 / CSS3 / SASS', level: 'Core', iconKey: 'sass' },
     ],
   },
   {
@@ -318,7 +303,6 @@ export const SKILL_GROUPS = [
       { name: 'Node.js', level: 'Core', iconKey: 'nodejs' },
       { name: 'Express.js', level: 'Core', iconKey: 'express' },
       { name: 'NestJS', level: 'Framework', iconKey: 'nestjs' },
-      { name: 'RESTful APIs', level: 'Architecture', iconKey: 'rest' },
       { name: 'GraphQL', level: 'API', iconKey: 'graphql' },
       { name: 'Prisma ORM', level: 'ORM', iconKey: 'prisma' },
     ],
@@ -330,7 +314,6 @@ export const SKILL_GROUPS = [
     items: [
       { name: 'MongoDB Atlas', level: 'NoSQL', iconKey: 'mongodb' },
       { name: 'PostgreSQL', level: 'SQL', iconKey: 'postgresql' },
-      { name: 'Firebase', level: 'Realtime', iconKey: 'firebase' },
       { name: 'Redis', level: 'Caching', iconKey: 'redis' },
     ],
   },
@@ -341,9 +324,6 @@ export const SKILL_GROUPS = [
     items: [
       { name: 'AWS', level: 'Cloud', iconKey: 'aws' },
       { name: 'Docker', level: 'Containers', iconKey: 'docker' },
-      { name: 'Git & GitHub', level: 'VCS', iconKey: 'git' },
-      { name: 'Postman', level: 'API QA', iconKey: 'postman' },
-      { name: 'Netlify', level: 'Deploy', iconKey: 'netlify' },
     ],
   },
 ];
@@ -372,12 +352,6 @@ export const EXPERTISE_AREAS = [
   },
 ];
 
-export const PROCESS_STEPS = [
-  { id: 'understand', num: '01', title: 'Understand', description: 'Start with the users, workflow and constraints — the problem first, then the architecture that fits it.' },
-  { id: 'build', num: '02', title: 'Build', description: 'Clean, typed, production-ready code, shipped in small verifiable steps rather than one big reveal.' },
-  { id: 'ship', num: '03', title: 'Ship', description: 'Deployment, app-store submission and documentation, so what is built actually reaches real users.' },
-  { id: 'improve', num: '04', title: 'Improve', description: 'Measure, fix and refine after launch — performance, reliability and the details users notice.' },
-];
 
 export const FAQS = [
   {
@@ -387,13 +361,5 @@ export const FAQS = [
   {
     q: 'What is your core stack?',
     a: 'Next.js, NestJS, TypeScript and PostgreSQL on the web; React Native for iOS and Android; Redis, queues and Docker where the system needs them.',
-  },
-  {
-    q: 'How do you approach a new system?',
-    a: 'Understand the workflow first, model the data carefully, then build in small steps with security — auth, roles and tenant isolation — designed in from day one.',
-  },
-  {
-    q: 'Where are you based?',
-    a: 'Bengaluru, India. The contact section below is the fastest way to reach me — I usually reply within one business day.',
   },
 ];

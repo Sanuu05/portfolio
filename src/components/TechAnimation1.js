@@ -47,8 +47,8 @@ const TechAnimation1 = () => (
 
       {/* Stat Cards */}
       <rect x="44" y="76" width="116" height="66" rx="10" fill="rgba(243,102,55,0.09)" stroke="rgba(243,102,55,0.28)" strokeWidth="1" />
-      <text x="102" y="103" textAnchor="middle" fontSize="20" fontWeight="700" fill="#F36637" fontFamily="JetBrains Mono, monospace">-40%</text>
-      <text x="102" y="121" textAnchor="middle" fontSize="9.5" fill="rgba(255,255,255,0.65)" fontFamily="Inter, sans-serif">App Load Time</text>
+      <text x="102" y="103" textAnchor="middle" fontSize="20" fontWeight="700" fill="#F36637" fontFamily="JetBrains Mono, monospace">3+</text>
+      <text x="102" y="121" textAnchor="middle" fontSize="9.5" fill="rgba(255,255,255,0.65)" fontFamily="Inter, sans-serif">Years Experience</text>
 
       <rect x="172" y="76" width="116" height="66" rx="10" fill="rgba(14,251,216,0.08)" stroke="rgba(14,251,216,0.25)" strokeWidth="1" />
       <text x="230" y="103" textAnchor="middle" fontSize="20" fontWeight="700" fill="#0EFBD8" fontFamily="JetBrains Mono, monospace">iOS/Web</text>
@@ -91,7 +91,7 @@ const TechAnimation1 = () => (
         a3f21c8 feat(vantara): clinical &amp; asset mobile workflows
       </text>
       <text x="58" y="300" fontSize="9" fill="rgba(255,255,255,0.45)" fontFamily="JetBrains Mono, monospace">
-        9bd4e1a perf(mobile): cut startup &amp; bundle load by 40%
+        9bd4e1a perf(mobile): bundle splitting &amp; startup profiling
       </text>
     </svg>
   </div>

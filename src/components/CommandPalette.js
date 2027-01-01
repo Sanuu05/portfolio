@@ -12,7 +12,7 @@ import {
 import { AiFillGithub, AiFillLinkedin } from 'react-icons/ai';
 import { PROFILE, PROJECTS } from '../data/portfolioData';
 
-function CommandPalette({ isOpen, onClose, onSelectProject, onCopyEmail, accentTheme, onChangeTheme }) {
+function CommandPalette({ isOpen, onClose, onSelectProject, onCopyEmail }) {
   const [query, setQuery] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef(null);
@@ -77,34 +77,10 @@ function CommandPalette({ isOpen, onClose, onSelectProject, onCopyEmail, accentT
         icon: 'linkedin',
         run: () => window.open(PROFILE.socials.linkedin, '_blank', 'noopener,noreferrer'),
       },
-      {
-        id: 'theme-default',
-        group: 'Theme',
-        label: `Theme: Cyber Cyan × Sunset Orange${accentTheme === 'default' ? ' (Active)' : ''}`,
-        hint: 'Palette',
-        icon: 'theme',
-        run: () => onChangeTheme('default'),
-      },
-      {
-        id: 'theme-emerald',
-        group: 'Theme',
-        label: `Theme: Emerald × Amber${accentTheme === 'emerald' ? ' (Active)' : ''}`,
-        hint: 'Palette',
-        icon: 'theme',
-        run: () => onChangeTheme('emerald'),
-      },
-      {
-        id: 'theme-violet',
-        group: 'Theme',
-        label: `Theme: Violet × Sky${accentTheme === 'violet' ? ' (Active)' : ''}`,
-        hint: 'Palette',
-        icon: 'theme',
-        run: () => onChangeTheme('violet'),
-      },
     ];
 
     return [...quickItems, ...projectItems, ...navItems];
-  }, [onCopyEmail, onSelectProject, accentTheme, onChangeTheme]);
+  }, [onCopyEmail, onSelectProject]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
