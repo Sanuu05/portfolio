@@ -67,7 +67,22 @@ function VaultFlowVideo({ poster, className }) {
       title="Hover to play demo"
       style={{ aspectRatio: '16 / 9', width: '100%', height: 'auto', maxHeight: '100%', margin: 'auto' }}
     >
-      <img src={poster} alt="VaultFlow — product screenshot" loading="lazy" style={{ objectFit: 'cover' }} />
+      {/* Poster must fade out while playing: it is position:absolute
+          (index.css), so it paints ABOVE the non-positioned <video>
+          and hid the playing video completely (currentTime advanced
+          underneath a static image). */}
+      <img
+        src={poster}
+        alt="VaultFlow — product screenshot"
+        loading="lazy"
+        style={{
+          objectFit: 'cover',
+          opacity: playing ? 0 : 1,
+          transition: 'opacity 0.25s ease',
+          pointerEvents: 'none',
+          zIndex: 0,
+        }}
+      />
       <video
         ref={videoRef}
         className={className}
@@ -80,7 +95,15 @@ function VaultFlowVideo({ poster, className }) {
         onCanPlay={tryPlay}
         onPlaying={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        style={{ opacity: playing ? 1 : 0, objectFit: 'cover' }}
+        style={{
+          opacity: playing ? 1 : 0,
+          transition: 'opacity 0.25s ease',
+          objectFit: 'cover',
+          position: 'relative',
+          zIndex: 1,
+          width: '100%',
+          height: '100%',
+        }}
       />
       {!playing && <span className="vaultflow-play-badge">&#9654; Hover to play</span>}
     </div>
