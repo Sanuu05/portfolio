@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { AiFillGithub } from 'react-icons/ai';
 import { FiArrowRight } from 'react-icons/fi';
 import { PROFILE } from '../data/portfolioData';
+import HeroAnimation from './HeroAnimation';
+import { TiltFrame } from './MotionPrimitives';
 
 const containerVariants = {
   hidden: { opacity: 1 },
@@ -21,8 +23,8 @@ const STATS = [
 
 function Home() {
   return (
-    <section id="homee" className="hero-section hero-a">
-      <div className="hero-a-inner">
+    <section id="homee" className="hero-section hero-a hero-hybrid">
+      <div className="hero-a-inner hero-hybrid-grid">
         <motion.div variants={containerVariants} initial="hidden" animate="visible">
           <motion.div variants={itemVariants} className="hero-a-pill">
             <span className="status-dot" aria-hidden="true" />
@@ -64,6 +66,17 @@ function Home() {
               </div>
             ))}
           </motion.div>
+        </motion.div>
+
+        <motion.div
+          className="hero-hybrid-visual"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <TiltFrame maxTilt={3.5}>
+            <HeroAnimation />
+          </TiltFrame>
         </motion.div>
       </div>
     </section>
