@@ -12,6 +12,19 @@ const FILTER_TABS = [
   { id: 'web', label: 'Web' },
 ];
 
+
+function VaultFlowVideo({ poster, className }) {
+  const [src, setSrc] = useState(null);
+  useEffect(() => {
+    let live = true;
+    import('../data/vaultflowVideo').then((m) => { if (live) setSrc(m.default); }).catch(() => {});
+    return () => { live = false; };
+  }, []);
+  return (
+    <video className={className} src={src || undefined} poster={poster} autoPlay muted loop playsInline preload="metadata" aria-label="VaultFlow demo video" />
+  );
+}
+
 function ProjectMockup({ type }) {
   if (type === 'vantara') {
     return (
@@ -273,7 +286,9 @@ function Portfolio({ selectedProject, onSelectProject }) {
                       <span className="project-thumb-badge">
                         {project.metricBadge || project.category}
                       </span>
-                      {project.image ? (
+                      {project.id === 'vaultflow' ? (
+                        <VaultFlowVideo poster={project.image} />
+                      ) : project.image ? (
                         <img src={project.image} alt={`${project.title} — product screenshot`} loading="lazy" />
                       ) : (
                         <ProjectMockup type={project.mockupType} />
@@ -405,7 +420,9 @@ function Portfolio({ selectedProject, onSelectProject }) {
               </div>
 
               <div className="drawer-visual">
-                {selectedProject.image ? (
+                {selectedProject.id === 'vaultflow' ? (
+                  <VaultFlowVideo poster={selectedProject.image} />
+                ) : selectedProject.image ? (
                   <img src={selectedProject.image} alt={`${selectedProject.title} — product screenshot`} />
                 ) : (
                   <ProjectMockup type={selectedProject.mockupType} />

@@ -3446,3 +3446,5 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .hero-hybrid *, .hero-hybrid *::before, .hero-hybrid *::after { animation: none !important; transition: none !important; }
 }
+
+.project-thumb video,.drawer-visual video{width:100%;height:100%;object-fit:cover;display:block}
