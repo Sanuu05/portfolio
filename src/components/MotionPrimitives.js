@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 export function AnimatedCounter({ target, suffix = '', prefix = '' }) {
@@ -15,17 +16,19 @@ export function AnimatedCounter({ target, suffix = '', prefix = '' }) {
 }
 
 export function TiltFrame({ children, className = '', maxTilt = 6 }) {
+  const reduceMotion = useReducedMotion();
   const ref = useRef(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const smoothX = useSpring(x, { stiffness: 180, damping: 24 });
-  const smoothY = useSpring(y, { stiffness: 180, damping: 24 });
+  const smoothX = useSpring(x, { stiffness: 120, damping: 28 });
+  const smoothY = useSpring(y, { stiffness: 120, damping: 28 });
 
   const rotateY = useTransform(smoothX, [-0.5, 0.5], [-maxTilt, maxTilt]);
   const rotateX = useTransform(smoothY, [-0.5, 0.5], [maxTilt, -maxTilt]);
 
   const handleMove = (e) => {
+    if (reduceMotion) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();

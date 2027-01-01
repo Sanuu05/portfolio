@@ -11,8 +11,8 @@ const containerVariants = {
   visible: { opacity: 1, transition: { staggerChildren: 0.07, delayChildren: 0.04 } },
 };
 const itemVariants = {
-  hidden: { opacity: 1, y: 18 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+  hidden: { opacity: 1, y: 10 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
 };
 
 const STATS = [
@@ -40,6 +40,10 @@ function Home() {
           <motion.p variants={itemVariants} className="hero-a-sub">
             Enterprise SaaS, warehouse systems and mobile apps — designed, built and
             shipped to production.
+          </motion.p>
+
+          <motion.p variants={itemVariants} className="hero-a-proof">
+            Currently building enterprise SaaS · iOS &amp; Android apps shipped to stores
           </motion.p>
 
           <motion.div variants={itemVariants} className="hero-a-cta">
@@ -70,11 +74,11 @@ function Home() {
 
         <motion.div
           className="hero-hybrid-visual"
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         >
-          <TiltFrame maxTilt={3.5}>
+          <TiltFrame maxTilt={1.8}>
             <HeroAnimation />
           </TiltFrame>
         </motion.div>
