@@ -528,14 +528,49 @@ function Portfolio({ selectedProject, onSelectProject }) {
                 {selectedProject.summary}
               </p>
 
+              {selectedProject.problem && (
+                <>
+                  <h4 style={{ fontSize: '0.95rem', marginTop: 24, color: 'var(--text-primary)' }}>
+                    The Problem
+                  </h4>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.7 }}>
+                    {selectedProject.problem}
+                  </p>
+                </>
+              )}
+
               <h4 style={{ fontSize: '0.95rem', marginTop: 24, color: 'var(--text-primary)' }}>
-                Engineering Contributions &amp; Impact
+                My Contribution
               </h4>
               <ul className="modal-impact-list">
                 {selectedProject.impact.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
               </ul>
+
+              {selectedProject.architecture && (
+                <>
+                  <h4 style={{ fontSize: '0.95rem', marginTop: 24, color: 'var(--text-primary)' }}>
+                    Architecture
+                  </h4>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.7 }}>
+                    {selectedProject.architecture}
+                  </p>
+                </>
+              )}
+
+              {selectedProject.challenges && (
+                <>
+                  <h4 style={{ fontSize: '0.95rem', marginTop: 24, color: 'var(--text-primary)' }}>
+                    Technical Challenges
+                  </h4>
+                  <ul className="modal-impact-list">
+                    {selectedProject.challenges.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
 
               <h4 style={{ fontSize: '0.92rem', marginBottom: 10 }}>Highlights</h4>
               <div className="tag-row" style={{ marginBottom: 20 }}>

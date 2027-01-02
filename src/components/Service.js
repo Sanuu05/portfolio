@@ -25,7 +25,7 @@ function Service() {
           transition={{ duration: 0.5 }}
         >
           <div>
-            <span className="section-index">01 // CAPABILITIES</span>
+            <span className="section-index">02 // CAPABILITIES</span>
             <h2 className="section-title">
               Full-Stack &amp; Mobile <span className="text-gradient">Engineering</span>
             </h2>

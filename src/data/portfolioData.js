@@ -152,6 +152,15 @@ export const PROJECTS = [
     demoNote: 'The live app is login-protected. Ask me for a guided demo — screenshots and the case study below show the dashboard.',
     summary:
       'Warehouse teams lose track of stock across locations and orders. VaultFlow gives each organization one workspace for inventory, suppliers, purchase orders and order fulfilment — with role-based access and a full stock-movement audit trail. Built with Next.js, NestJS, Prisma and PostgreSQL.',
+    problem:
+      'Warehouse teams lose track of stock across locations, suppliers and orders, and need to know who changed what.',
+    architecture:
+      'Next.js + TypeScript dashboard → modular NestJS REST API (Passport JWT, RBAC) → Prisma → PostgreSQL, containerized with Docker. Each organization is an isolated tenant workspace.',
+    challenges: [
+      'Keeping reserved vs available stock correct across warehouses and order states.',
+      'Enforcing tenant isolation and role permissions (OWNER, ADMIN, WAREHOUSE_STAFF) on every operation.',
+      'Recording a stock-movement audit trail without slowing everyday inventory updates.',
+    ],
     role: 'Full-Stack Creator & Architect',
     impact: [
       'Architected a multi-tenant PostgreSQL schema in Prisma tracking organizations, warehouses, reserved inventory, stock movement audit trails, suppliers, and purchase orders.',
@@ -173,6 +182,15 @@ export const PROJECTS = [
     metricBadge: '3,000-Acre Wildlife Center',
     summary:
       'Advanced wildlife care and facility management mobile platform serving Reliance Vantara’s rescue and rehabilitation center in Jamnagar, covering clinical workflows, asset tracking, and performance optimization.',
+    problem:
+      'Field and clinical teams at a large wildlife rescue centre need reliable mobile workflows for animal care, enclosures and assets, on both iOS and Android.',
+    architecture:
+      'React Native + TypeScript app with Redux Toolkit state, REST API integration, and shared cross-platform release pipelines for iOS and Android.',
+    challenges: [
+      'Keeping clinical and asset workflows fast and reliable in field conditions.',
+      'Profiling render and network performance across two mobile platforms.',
+      'Shipping stable releases with product, design and backend teams.',
+    ],
     role: 'React Native Developer · Trellisys.Net / Antz Systems & Desun Technology',
     impact: [
       'Engineered clinical care workflows, animal health records, and field team protocols for daily operations.',
@@ -194,6 +212,15 @@ export const PROJECTS = [
     metricBadge: 'Full-Stack Module Ownership',
     summary:
       'Full-stack feature development for an enterprise SaaS platform — owning architecture, GraphQL/REST APIs, relational data models, and responsive React/Next.js workspaces.',
+    problem:
+      'Enterprise workflow modules need typed, maintainable full-stack delivery — from relational data models to responsive workspaces — without slowing the product team down.',
+    architecture:
+      'Next.js + TypeScript frontend, NestJS services, GraphQL/REST APIs, Prisma data layer on PostgreSQL, Redis where caching helps.',
+    challenges: [
+      'Owning a module end to end: schema, API contract, UI and production behaviour.',
+      'Keeping GraphQL/REST contracts and frontend state clean as modules grow.',
+      'Reviewing and mentoring while still delivering feature work.',
+    ],
     role: 'Full-Stack Developer · Trellisys.Net Pvt. Ltd.',
     impact: [
       'Owned end-to-end delivery of enterprise workflow modules from database schema through production UI.',
@@ -217,6 +244,15 @@ export const PROJECTS = [
     metricBadge: 'JWT Rotation · RBAC',
     summary:
       'Production-style authentication and role-based access control for Node.js APIs — short-lived JWT access tokens, refresh-token rotation with reuse detection, and admin / manager / user guards, built the way a SaaS auth layer should be.',
+    problem:
+      'Most SaaS auth layers get token rotation and 401-vs-403 semantics wrong, which creates real security holes.',
+    architecture:
+      'Express + TypeScript API: short-lived JWT access tokens, rotating refresh tokens stored as SHA-256 hashes, requireAuth/requireRole middleware, PostgreSQL schema behind a swappable store interface.',
+    challenges: [
+      'Detecting refresh-token reuse and revoking all sessions when it happens.',
+      'Separating authentication (401) from authorization (403) consistently.',
+      'Hardening every input with Zod, bcrypt, rate limiting and Helmet.',
+    ],
     role: 'Creator & Backend Engineer',
     impact: [
       'Implemented JWT access tokens (15 min) with refresh-token rotation — refresh tokens stored only as SHA-256 hashes, and reuse of a rotated token revokes all sessions.',
@@ -240,6 +276,15 @@ export const PROJECTS = [
     metricBadge: 'BullMQ · Redis · DLQ',
     summary:
       'Microservice-style order processing: an API service accepts orders instantly with 202 while worker services process them asynchronously from a Redis queue — with retries, exponential backoff, a dead-letter queue, and idempotency keys.',
+    problem:
+      'Order intake should stay fast even when processing is slow or fails; synchronous processing couples the two and loses work on failure.',
+    architecture:
+      'API service validates and enqueues, returns 202; BullMQ + Redis queue; worker services process with configurable concurrency. Docker Compose runs Redis + API + workers; in-memory driver for tests/demo.',
+    challenges: [
+      'Retries with exponential backoff and a dead-letter queue for exhausted jobs.',
+      'Idempotency keys so duplicate requests never create a second job.',
+      'Health, metrics and per-order status/event history for observability.',
+    ],
     role: 'Creator & Backend Engineer',
     impact: [
       'Split order intake from processing — the API validates, checks the idempotency key, enqueues, and returns 202 immediately; workers pull jobs with configurable concurrency and scale by adding replicas.',
@@ -262,6 +307,15 @@ export const PROJECTS = [
     metricBadge: 'Live Store · Production Fix Jan 2027',
     summary:
       'Live jewellery storefront with Razorpay checkout and a serverless AWS backend (React frontend, Lambda API). In Jan 2027 I diagnosed a production outage — a dead API domain in the frontend config plus CORS — and restored categories and products end to end.',
+    problem:
+      'A live jewellery store needs catalogue, checkout and orders working end to end — and when production broke, categories silently went blank.',
+    architecture:
+      'React + Redux storefront on Netlify, serverless AWS Lambda + API Gateway backend, Razorpay checkout and payment verification, admin inventory controls.',
+    challenges: [
+      'Diagnosing the Jan 2027 outage: a dead API domain in the real frontend config plus CORS, not the obvious config file.',
+      'Restoring categories/products and verifying the live store end to end.',
+      'Payment verification and order lifecycle tracking with Razorpay.',
+    ],
     role: 'Full-Stack Developer',
     impact: [
       'Traced blank categories to the frontend calling a dead API domain from an unused-looking config file, fixed the config and CORS, and verified the live store end to end.',
@@ -297,7 +351,7 @@ export const SKILL_GROUPS = [
   },
   {
     id: 'Backend',
-    label: 'Backend & APIs',
+    label: 'Backend',
     tagline: 'Clean, scalable APIs & schemas',
     items: [
       { name: 'Node.js', level: 'Core', iconKey: 'nodejs' },
@@ -309,7 +363,7 @@ export const SKILL_GROUPS = [
   },
   {
     id: 'Databases',
-    label: 'Databases & Caching',
+    label: 'Database',
     tagline: 'Relational, NoSQL & in-memory caching',
     items: [
       { name: 'MongoDB Atlas', level: 'NoSQL', iconKey: 'mongodb' },
@@ -319,7 +373,7 @@ export const SKILL_GROUPS = [
   },
   {
     id: 'Cloud',
-    label: 'Cloud, DevOps & Tools',
+    label: 'DevOps',
     tagline: 'Deployment, containers & workflows',
     items: [
       { name: 'AWS', level: 'Cloud', iconKey: 'aws' },
