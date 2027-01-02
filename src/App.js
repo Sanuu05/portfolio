@@ -60,8 +60,8 @@ function App() {
         <Navbar onOpenCommandPalette={() => setCmdOpen(true)} />
         <main>
           <Home onOpenCommandPalette={() => setCmdOpen(true)} />
-          <Service />
           <About />
+          <Service />
           <Portfolio
             selectedProject={selectedProject}
             onSelectProject={setSelectedProject}

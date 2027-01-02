@@ -22,13 +22,13 @@ function About() {
           transition={{ duration: 0.5 }}
         >
           <div>
-            <span className="section-index">02 // EXPERIENCE &amp; EDUCATION</span>
+            <span className="section-index">01 // EXPERIENCE &amp; EDUCATION</span>
             <h2 className="section-title">
               Career <span className="text-gradient">Trajectory</span>
             </h2>
           </div>
           <p className="section-editorial-copy">
-            From MERN architecture and AWS deployments to App Store mobile launches and full-stack SaaS ownership in Bengaluru.
+            Real production work first: enterprise SaaS modules at Trellisys.Net / Antz Systems, the Vantara mobile app, and App Store / Play Store releases from Desun Technology — what I built, the stack I used, and the responsibilities I owned.
           </p>
         </motion.div>
 

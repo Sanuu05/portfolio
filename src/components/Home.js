@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { AiFillGithub } from 'react-icons/ai';
+import { AiFillGithub, AiFillLinkedin } from 'react-icons/ai';
 import { FiArrowRight } from 'react-icons/fi';
 import { PROFILE } from '../data/portfolioData';
 import HeroAnimation from './HeroAnimation';
@@ -48,8 +48,20 @@ function Home() {
 
           <motion.div variants={itemVariants} className="hero-a-cta">
             <a href="#portfolio" className="btn-primary-gradient">
-              <span>See Selected Work</span>
+              <span>View My Projects</span>
               <FiArrowRight />
+            </a>
+            <a href="#contactme" className="btn-secondary-glass">
+              <span>Contact Me</span>
+            </a>
+            <a
+              href={PROFILE.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary-glass"
+            >
+              <AiFillLinkedin />
+              <span>LinkedIn</span>
             </a>
             <a
               href={PROFILE.socials.github}
